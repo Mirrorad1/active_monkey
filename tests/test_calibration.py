@@ -85,3 +85,25 @@ def test_generic_planner_replays_every_frozen_exp295_adaptive_trace():
             assert (result["status"] == "certified") == certified
             assert bool(result["reserve_errors"]) == wrong
             assert result["observations"][4:] == trace
+
+
+def test_targeted_stops_when_no_read_can_certify_within_budget():
+    config = {
+        "models": [[0, 0, 0, 0], [1, 0, 0, 0], [0, 1, 0, 0], [1, 1, 0, 0]],
+        "anchors": [[0, 0, 0, 0]],
+        "target": [1, 0, 0, 0],
+        "initial_queries": [],
+        "adaptive_queries": [0, 1],
+        "reserve": [2, 3],
+        "max_adaptive_reads": 1,
+    }
+    planner = Calibration(config)
+    for model in config["models"]:
+        result = planner.simulate(model)
+        assert result["status"] == "no_gain"
+        assert result["observations"] == []
+
+    assert planner.recommend([], "information")["status"] == "query"
+    assert Calibration(config | {"max_adaptive_reads": 2}).recommend([])["status"] == "query"
+    unsplittable = config | {"adaptive_queries": [2], "reserve": [3]}
+    assert Calibration(unsplittable).recommend([])["status"] == "unresolved"

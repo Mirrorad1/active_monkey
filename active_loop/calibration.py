@@ -144,10 +144,10 @@ class Calibration:
                     result = Decision(len(version) if certified else 0, 0, None)
                     self._decisions[key] = result
                     return result
-                stop = None
+                stop = Decision(0, 0, None)
 
-            options = [stop] if stop is not None else []
-            if remaining and (stop is None or stop.covered < len(version) * self.width):
+            options = [stop]
+            if remaining and stop.covered < len(version) * self.width:
                 for query, low, high in self._splits(version):
                     children = (self._targeted(low, remaining - 1), self._targeted(high, remaining - 1))
                     options.append(Decision(
@@ -157,7 +157,6 @@ class Calibration:
                     ))
             self._decisions[key] = min(
                 options, key=lambda item: (-item.covered, item.reads, item.query if item.query is not None else -1),
-                default=Decision(0, 0, None),
             )
         return self._decisions[key]
 
@@ -238,6 +237,8 @@ class Calibration:
             return result | {"status": "budget_exhausted"}
         if strategy == "targeted":
             query = self._targeted(version, remaining).query
+            if query is None and next(self._splits(version), None) is not None:
+                return result | {"status": "no_gain"}
         else:
             query = self._information_query(version)
         if query is None:
