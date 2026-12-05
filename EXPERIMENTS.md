@@ -10667,3 +10667,15 @@ coalescence synthesis over Exp 275–277.
 - Verifier: agree. Detached recomputation checked the paired schedules, global reserve bank, fitted versions, exact coverage margins, and shifted failure masks.
 - Next: Test joint-input calibration as a way to rule out the indistinguishable worlds at equal cost, with fresh deployment states.
 - trace: `experiments/exp293_motor_anchor_allocation.py`, `experiments/outputs/exp293.txt`, `experiments/outputs/exp293_motor_anchor_allocation_smoke.json`.
+
+## Exp 294 — identifying the cross-talk term adds no decision coverage over detection (NEGATIVE / NEW INSIGHT)
+
+- Plain: The joint-input panel worked out exactly which inputs interfered. A simpler check for whether interference existed gave the agent the same set of guaranteed decisions.
+- Setup: `experiments/exp294_motor_anchor_joint_calibration.py` crosses 112 sensor functions with 12 matched schedules for 1344 paired cells and 22848 task-cells. Each primary panel has four basis reads plus three extra observations. Compare repeated basis, dense detection with two triples, separating triples, and the known-sensor reference, with a six-observation diagnostic. Use one known motor fact, one probe, 17 tasks and seven common reserve worlds. The supplied models, world facts, and task functions are fixed. Predeclared at e381345. Timed smoke projected under the 30-minute ceiling, and the full run used zero model calls.
+- Result: Instrument valid. Basis and the two-joint diagnostic each certify 5376. Detection, separation, and exact each certify 6036, with identical task masks. No reserve failures. Every separating version is a singleton, while detection remains ambiguous in 768 cells. Separation gains 55/1904 over basis and zero over detection, both below 1/17. No nonsingleton two-joint cell adds coverage over basis. Rerun matches apart from timings.
+- Implication: Finite-suite evidence. Exact identification can be unnecessary for decision coverage. The post-run proof and exhaustive check show why four basis reads plus one all-input read suffice for this task bank, although identifying every sensor in the class takes seven binary reads in the worst case.
+- Honest caveat: The instrument supplies a noiseless parity-plus-one-interaction sensor class. The conclusions depend on one anchor, one probe, and the selected tasks. The cheaper five-read certificate is a post-run result.
+- Verdict: NEGATIVE / NEW INSIGHT. Separation meets the identification and validity checks and misses both decision coverage margins.
+- Verifier: agree. Detached raw-only recomputation checked fitted model sets, reserve disjointness, coverage conditions and all frozen verdict gates.
+- Next: Introduce tasks whose correct decision depends on which pair interacts, and compare identification, detection and targeted calibration at their measured costs.
+- trace: `experiments/exp294_motor_anchor_joint_calibration.py`, `experiments/outputs/exp294.txt`, `experiments/outputs/exp294_motor_anchor_joint_calibration_smoke.json`.

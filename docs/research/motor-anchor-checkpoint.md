@@ -1,6 +1,6 @@
 # Motor anchor research checkpoint
 
-**Phase:** Exp 293 complete. Equal-budget concentration improves nominal coverage, and the cross-talk guard removes the gain.
+**Phase:** Exp 294 complete. Joint calibration identifies the sensor; detecting cross-talk already captures the decision gain.
 
 **Question:** At a fixed information budget, which motor facts should an agent receive before it interacts with a partially observable world?
 
@@ -54,6 +54,12 @@ The [raw receipt](../../experiments/outputs/exp292.txt) carries each model's cal
 
 The same-config rerun reproduced all recorded fields apart from timing. The retained run took about 0.29 seconds locally and made zero model calls. Reproduce with `uv run --python .venv python -m experiments.exp293_motor_anchor_allocation`.
 
+## Joint-input calibration
+
+[Exp 294](../../experiments/exp294_motor_anchor_joint_calibration.py) tests all 112 four-fact sensor functions across 12 equal-budget pairings. Three triples uniquely identify the sensor in every case with seven total observations. The detector and separating panels both certify 6036 of 22848 task-cells, compared with 5376 for repeated basis observations. All arms have zero reserve failures. The separating panel misses both required coverage margins, so the verdict is NEGATIVE. The diagnostic after two triples adds zero coverage beyond basis. See the [raw receipt](../../experiments/outputs/exp294.txt) and the [decision sufficiency proof](motor-anchor-joint-calibration.md).
+
+A post-run exhaustive check confirms that four basis reads plus one all-input read already match the exact known-sensor coverage across all 112 functions and 17 tasks. In this bank, the existence of cross-talk determines whether the sensor can add useful decisions. Its specific location is immaterial. The run took about 0.12 seconds locally, made zero model calls, and reproduced the same fields apart from timing.
+
 ## Next block
 
-Change the calibration surface. Determine which joint-input observations rule out the indistinguishable sensor models in the coverage ceiling proof. Compare equal-cost query schedules on a larger Boolean body so that observations of joint states can stay disjoint from the deployment bank. Use a fixed basis-only baseline, an interaction-detection baseline, and an exact finite reference. Freeze both coverage and false-claim gates before the next confirmation. Use one bounded lead session and a detached grade. Recurring scheduling is pending.
+Move to decisions that are sensitive to which pair interacts. The next test should compare a calibrated detector to a separating panel on a frozen mixture of original tasks and pair-specific nonlinear tasks. Report the extra calibration observations and expected decision benefit, and include a direct task-selective query schedule as a comparator. Keep the original cohort intact and treat any favorable outcome in the extended task bank as a boundary result. Reserve a detached grade and one bounded local run. Recurring scheduling is pending.

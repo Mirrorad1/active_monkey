@@ -18,7 +18,7 @@ window.AM_CHAPTERS = [
   { id:"growth",     act:"VI",  label:"Growth",     question:"Can it notice its worldview is too small?", color:"wall" }
 ];
 
-window.AM_TALLY = { total:282, breakthrough:9, positive:124, wall:66, partial:83, from:4.81, to:4.00 };
+window.AM_TALLY = { total:283, breakthrough:9, positive:124, wall:67, partial:83, from:4.81, to:4.00 };
 
 /* Hero surprise series — logged readings from EXPERIMENTS.md only.
    Exp 1 (held-out English corpus): uniform 4.81 → learned 4.00 bits/char.
@@ -3019,7 +3019,16 @@ window.AM_EXPERIMENTS = [
     result:"MIXED. Nominal concentration adds 3072 certificates over split, then loses 4032 across the shifts. Both guards tie the no-data coverage of 4608.",
     implication:"Basis-only calibration leaves a coverage ceiling when sensor interactions can mimic both probe signals.",
     caveat:"Constructed deterministic binary worlds with provided model classes.",
-    trace:{ script:"experiments/exp293_motor_anchor_allocation.py", output:"experiments/outputs/exp293.txt" } }
+    trace:{ script:"experiments/exp293_motor_anchor_allocation.py", output:"experiments/outputs/exp293.txt" } },
+  { n:294, kind:"wall", chapter:"frontier",
+    title:"Detecting cross-talk gives the same coverage as identifying it",
+    one:"Three joint-input reads distinguish every interaction without improving the set of guaranteed decisions.",
+    plain:"The joint-input panel worked out exactly which inputs interfered. A simpler check for whether interference existed gave the agent the same set of guaranteed decisions.",
+    setup:"112 sensor functions, 12 paired schedules, and 17 tasks. All primary panels receive seven observations.",
+    result:"NEGATIVE. Separation and detection both certify 6036 of 22848 task-cells, with no reserve failures. Separation misses both coverage margins.",
+    implication:"A five-observation detector matches the exact known-sensor coverage for this task bank.",
+    caveat:"The instrument supplies a noiseless parity-plus-one-interaction sensor class.",
+    trace:{ script:"experiments/exp294_motor_anchor_joint_calibration.py", output:"experiments/outputs/exp294.txt" } }
 ];
 
 /* Narrative beats that sit BETWEEN experiments on the timeline. */
