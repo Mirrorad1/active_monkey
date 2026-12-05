@@ -18,7 +18,7 @@ window.AM_CHAPTERS = [
   { id:"growth",     act:"VI",  label:"Growth",     question:"Can it notice its worldview is too small?", color:"wall" }
 ];
 
-window.AM_TALLY = { total:280, breakthrough:9, positive:123, wall:66, partial:82, from:4.81, to:4.00 };
+window.AM_TALLY = { total:281, breakthrough:9, positive:124, wall:66, partial:82, from:4.81, to:4.00 };
 
 /* Hero surprise series — logged readings from EXPERIMENTS.md only.
    Exp 1 (held-out English corpus): uniform 4.81 → learned 4.00 bits/char.
@@ -3001,7 +3001,16 @@ window.AM_EXPERIMENTS = [
     result:"POSITIVE-SINGLE. All 5184 certificates agree with exact planning. Under the two-probe lock, 9 families have a one-fact coordinate menu, 24 require two, and 3 require three.",
     implication:"Pooling separately available signals yields 165 false sufficiency predictions under the lock. Open access eliminates those false positives in this suite.",
     caveat:"Known finite deterministic models and supplied motor facts.",
-    trace:{ script:"experiments/exp291_motor_anchor_coverage.py", output:"experiments/outputs/exp291.txt" } }
+    trace:{ script:"experiments/exp291_motor_anchor_coverage.py", output:"experiments/outputs/exp291.txt" } },
+  { n:292, kind:"positive", chapter:"frontier",
+    title:"Partial sensor calibration extends conditional motor-anchor coverage",
+    one:"One policy can remain correct across several surviving sensor models.",
+    plain:"An agent can sometimes guarantee the right decision after calibrating only part of its sensors. When a sensor changed in a way the agent's model could not represent, some of those guarantees failed.",
+    setup:"384 calibration cells, nine tasks each, and five reserve worlds. The same policy that earns the certificate runs on the reserve worlds.",
+    result:"POSITIVE-SINGLE. Flexible coverage 1664/3456 with no in-class false claims. The descriptive scan shift invalidates 336 claims.",
+    implication:"Report how many tasks a policy certifies and how often those guarantees fail outside the supplied sensor class.",
+    caveat:"The learner receives the parity model class and labelled calibration states.",
+    trace:{ script:"experiments/exp292_motor_anchor_calibration.py", output:"experiments/outputs/exp292.txt" } }
 ];
 
 /* Narrative beats that sit BETWEEN experiments on the timeline. */

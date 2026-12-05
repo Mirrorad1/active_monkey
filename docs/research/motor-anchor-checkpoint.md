@@ -1,6 +1,6 @@
 # Motor anchor research checkpoint
 
-**Phase:** Exp 291 complete. Exact coverage separates universal anchors from task-dependent menus.
+**Phase:** Exp 292 complete. Partial calibration improves conditional coverage and exposes a model-class boundary.
 
 **Question:** At a fixed information budget, which motor facts should an agent receive before it interacts with a partially observable world?
 
@@ -40,6 +40,16 @@ All arms reached 1 at two probes, so the comparative signal comes from the one-p
 
 Run `uv run --python .venv python -m experiments.exp291_motor_anchor_coverage`. The suite took about 0.31 seconds on one CPU process and made zero model calls. The replay matches apart from timing. The independent raw-only review is recorded in the experiment log.
 
+## Partial calibration
+
+[Exp 292](../../experiments/exp292_motor_anchor_calibration.py) extends the certificate to worlds and sensor models jointly. It deploys the same policy tree that earned the guarantee, including on reserve states absent from calibration. Within the supplied parity class, 1664 of 3456 tasks were certified with zero reserve-world failures. No calibration certified 1152 tasks. Each fixed anchor certified 768. Plug-in selection certified 2408 and failed on at least one reserve state for 605 claims.
+
+Each version space retained two or four sensor models. Panels that completely identified one probe certified an average of five of nine tasks per cell. The panel that calibrated both probes only partially certified three, though it also used fewer calibration observations. On the descriptive scan flip at world 7, 336 of the 1664 flexible claims failed, all in the panel that fully calibrated scan. Changing the scan signal at only one of eight states cannot be represented by a parity mask. A nonzero change in a parity mask flips four states. This demonstrates the dependence of the guarantee on the supplied model class. [Version-space selective classification](https://jmlr.org/papers/volume11/el-yaniv10a/el-yaniv10a.pdf) The no-data comparator made fewer claims and survived this particular change.
+
+The [raw receipt](../../experiments/outputs/exp292.txt) carries each model's calibration panel, inferred version space, and reserve failure masks. Two independent runs of the same code reproduced all recorded fields apart from timing. The retained run took about 0.17 seconds and made zero model calls.
+
 ## Next block
 
-Uncertainty about the available world models is the next research question. Exact menus assume the model support is supplied. Test whether a certificate built from incomplete experience can recommend an anchor without silently dropping worlds that require a different answer. Use a reserve family withheld from model construction, compare to a fixed anchor and a conservative all-compatible-world certificate, and score false claims of sufficiency and coverage jointly. Keep unseen-world audits separate from the exact full-support result. Retain one bounded lead block and a detached grade per scientific run. Recurring scheduling is pending.
+The panel comparison leaves allocation confounded with number of observations. Use an equal observation budget to test whether completing calibration of one probe gives more certified tasks than spreading the same observations across both probes. Add physically plausible sensor classes and a separately scored model-shift challenge. Keep explicit model-class assumptions and require a comparator with the same per-probe labels and task information. The primary result must weigh additional certified decisions against false claims. Full-support certificates and Exp 292 stay pinned.
+
+Use one bounded lead session and a detached grade for the new scientific cycle. A recurring scheduler has yet to be installed.
