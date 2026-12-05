@@ -10715,3 +10715,15 @@ coalescence synthesis over Exp 275–277.
 - Verifier: agree. Detached replay checked the guarded model sets, calibration choices, partial decoders, and reserve masks against the frozen gates.
 - Next: Expose partial decoders through the reusable command with opt-in scope and replay these traces through that interface.
 - trace: `experiments/exp297_calibration_selective_guard.py`, `experiments/outputs/exp297.txt`, `experiments/outputs/exp297_calibration_selective_guard_smoke.json`.
+
+## Exp 298 — task weighting ties generic one-read fault detection (NEGATIVE / NEW INSIGHT)
+
+- Plain: A diagnostic check caught some sensor faults. Choosing that check for the current task made the same choices as a general fault detector, and faults confined to unmeasured positions remained invisible.
+- Setup: `experiments/exp298_calibration_fault_diagnostics.py` uses 72 guarded, 84 hidden window-fault, and 72 hidden odd-only sensor tables crossed with 11 tasks for 2508 cells. The design bank is disjoint from each outside evaluation pool. Four guarded arms share the same initial readings and each uses one extra query. Compare fixed, model-balanced, generic veto counts, and task-weighted veto counts. All supplied model tables, anchors, and tasks use disjoint even calibration and odd reserve states. Design frozen at 52c4f03. Timed preflight projected under the 30-minute cap. Local run used zero model calls.
+- Result: Instrument valid. Generic and task-weighted agree in every cell. Both veto 132 window-fault cases and produce 204 wrong and 2912 correct answers across 5544 opportunities. The no-extra guarded arm produces 312 wrong and 3456 correct answers. The matched-cost task improvement is zero, below the 1/10 gate. Guarded controls have zero in-class errors or vetoes. Spike faults elicit zero vetoes. Replay matches apart from timings.
+- Implication: Finite-suite evidence. A diagnostic veto trades some useful answers for fewer wrong answers. The post-run full-trace check finds shared legal readings for 36 of 84 windows and all 72 spikes, which are indistinguishable from guarded models under this measurement access.
+- Honest caveat: Constructed deterministic fault pools and a supplied model class. The unobservable cases are conditional on the legal calibration positions. The window and spike pools overlap at 12 sensor tables and are scored separately.
+- Verdict: NEGATIVE / NEW INSIGHT for the matched-cost rule and the distinction between physical ambiguity and a missed diagnostic.
+- Verifier: agree. Detached reconstruction checked the design and outside pools, query choices, reserve masks, and frozen gates.
+- Next: Give the diagnostic access to a new position while holding read cost fixed and keeping the deployment bank disjoint.
+- trace: `experiments/exp298_calibration_fault_diagnostics.py`, `experiments/outputs/exp298.txt`, `experiments/outputs/exp298_calibration_fault_diagnostics_smoke.json`.

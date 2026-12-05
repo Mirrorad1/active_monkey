@@ -18,7 +18,7 @@ window.AM_CHAPTERS = [
   { id:"growth",     act:"VI",  label:"Growth",     question:"Can it notice its worldview is too small?", color:"wall" }
 ];
 
-window.AM_TALLY = { total:286, breakthrough:9, positive:127, wall:67, partial:83, from:4.81, to:4.00 };
+window.AM_TALLY = { total:287, breakthrough:9, positive:127, wall:68, partial:83, from:4.81, to:4.00 };
 
 /* Hero surprise series — logged readings from EXPERIMENTS.md only.
    Exp 1 (held-out English corpus): uniform 4.81 → learned 4.00 bits/char.
@@ -3055,7 +3055,16 @@ window.AM_EXPERIMENTS = [
     result:"POSITIVE-SINGLE. Guarded full answers 1080, fixed selective 2346, and adaptive selective 2392, all with zero errors inside the declared fault class.",
     implication:"Partial decisions preserve coverage under the modeled faults, while outside-class errors remain possible.",
     caveat:"Supplied deterministic sensor tables and a specified fault envelope.",
-    trace:{ script:"experiments/exp297_calibration_selective_guard.py", output:"experiments/outputs/exp297.txt" } }
+    trace:{ script:"experiments/exp297_calibration_selective_guard.py", output:"experiments/outputs/exp297.txt" } },
+  { n:298, kind:"wall", chapter:"frontier",
+    title:"Task weighting ties generic fault detection",
+    one:"A matched-cost diagnostic comparison separates missed faults from faults invisible to legal reads.",
+    plain:"A diagnostic check caught some sensor faults. Choosing that check for the current task made the same choices as a general fault detector, and faults confined to unmeasured positions remained invisible.",
+    setup:"2508 sensor-task cells with four single-read diagnostics sharing calibration, models, and reserve bank.",
+    result:"NEGATIVE. Task-weighted and generic queries coincide in all cells. Their outside-window errors are both 204.",
+    implication:"Reserve-only faults can share every legal calibration reading with guarded models.",
+    caveat:"Constructed deterministic fault pools and a supplied model class.",
+    trace:{ script:"experiments/exp298_calibration_fault_diagnostics.py", output:"experiments/outputs/exp298.txt" } }
 ];
 
 /* Narrative beats that sit BETWEEN experiments on the timeline. */

@@ -1,0 +1,11 @@
+# A fault veto depends on where the instrument can measure
+
+Exp 298 compared four calibration diagnostics at the same one-read cost. Both task weighting and generic fault detection chose the same query on every sensor/task case. The generic query vetoed 132 window-fault task cases. Compared with the guarded controller using no extra read, it cut the number of wrong reserve answers from 312 to 204 and reduced the number of correct answers from 3456 to 2912. On the tested window faults it therefore trades 544 correct answers for 108 fewer wrong answers. The tradeoff is descriptive and the task-weighted comparison is negative.
+
+The three possible initial histories had generic design-bank veto counts of (24, 0, 16), (0, 0, 64), and (0, 0, 56) at diagnostic positions 2, 6, and 10. Only the first history offered a choice between two queries that could veto any design fault. Task weighting preserved the generic choice for every task in that history.
+
+For any sensor table, collect its outputs on the entire legal calibration set. If an outside sensor shares that vector with an allowed one, a legal adaptive diagnostic sees the same readings from both. It starts with the same evidence, chooses the same query, receives the same reply, and repeats this argument until it stops. An inconsistency veto therefore requires either an observation outside this shared trace or additional assumptions. All 72 spike tables and 36 of 84 window tables have these unobservable legal traces. The one-read generic check vetoes 12 of the 48 window tables that would be separable using all legal queries. The other 36 distinguishable window faults are misses of the one-read policy, rather than evidence of a physical limit.
+
+Window and spike pools exclude every design-bank and guarded sensor table. Twelve outside sensor tables meet both test perturbation descriptions, so scores stay stratified by pool. The legal measurements and reserve positions remain disjoint in both. The supplied guard protects against two particular stuck readings, and narrower or wider fault assumptions change the coverage/error tradeoff.
+
+[Runner](../../experiments/exp298_calibration_fault_diagnostics.py) · [Raw fault banks and outcomes](../../experiments/outputs/exp298.txt)

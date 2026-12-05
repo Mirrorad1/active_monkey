@@ -1,6 +1,6 @@
 # Motor anchor research checkpoint
 
-**Phase:** The public calibration command supports opt-in selective deployment.
+**Phase:** Exp 298 complete. Task-weighted diagnostics tie generic fault detection.
 
 **Question:** At a fixed information budget, which motor facts should an agent receive before it interacts with a partially observable world?
 
@@ -84,6 +84,12 @@ The adaptive method made 12 errors on 250 answers in the outside-class audit. Fi
 
 The [finite calibration command](finite-calibration.md) exposes partial decoders with `--selective`. It reports answerable model/world pairs and separates answer, abstention, and error lists on the reserve bank. The public API replays all 2376 modeled and 231 outside-envelope arm/scenario outcomes for the three selective Exp 297 arms. It matches exact decoders, calibration traces, and held-out masks. The default full-task mode also reproduces all 7840 frozen adaptive traces from Exp 295.
 
+## One-read fault diagnostics
+
+[Exp 298](../../experiments/exp298_calibration_fault_diagnostics.py) compares four one-read diagnostics under the same guarded sensor family. Task weighting and generic fault detection choose identical queries in all 2508 sensor-task cells. On window faults both veto 132 task-cells and incur 204 wrong reserve answers. The no-extra guarded arm has 312 wrong answers and retains 544 more correct answers. All guarded arms pass the in-class controls. The task-weighted rule fails its preregistered comparative gate.
+
+None of the diagnostics detects a reserve-only spike. In a post-run trace comparison, 36 of 84 window faults share all legal readings with a guarded model. Even using every currently allowed query cannot veto those faults. The remaining 48 window tables have at least one separating legal trace with all queries available. The single-read generic rule detects 12. These counts concern vetoes and do not by themselves establish useful deployment coverage. The [raw receipt](../../experiments/outputs/exp298.txt) and [diagnostic note](motor-anchor-fault-diagnostics.md) retain both tradeoffs.
+
 ## Next block
 
-Study how to choose a fault envelope with limited calibration access. Use the public tool to compare declared envelopes with the same labelled observations and deployment worlds, with a separately frozen set of faults outside each envelope. Quantify when broadening protection trades too much coverage for safety and whether a cheap new diagnostic observation separates previously hidden faults. Keep calibration, envelope selection, and reserve scoring disjoint. The goal-driven cycle supplies continuation.
+Change observation access rather than reweighting the one-read score. Use a larger position grid with separate calibration, prospective diagnostic, and deployment banks. Compare allowing one physically targeted diagnostic position against spending the same read on the existing calibration surface. Freeze fault-family eligibility and any coverage loss bound before evaluation. Record matching traces to distinguish faults that were physically unobservable from defects a selector simply missed.
