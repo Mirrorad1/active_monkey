@@ -17,3 +17,5 @@ The adaptive rule scores the expected number of answerable worlds over compatibl
 The early and late faults do not change the allowed even-position readings. The guard therefore protects against them by keeping their sensor tables in the hypothesis class. The separately scored flip at reserve position five is outside that class in 77 base-model/task cells. Adaptive selective answers 250 of the resulting reserve opportunities and makes 12 errors. Fixed selective answers 231 and makes two errors. The stronger guarantee inside the specified envelope and the weaker performance outside it belong in the same report.
 
 [Runner](../../experiments/exp297_calibration_selective_guard.py) · [Raw masks and decoders](../../experiments/outputs/exp297.txt)
+
+The [finite calibration command](finite-calibration.md) now provides this behavior with `--selective`. Its compatibility test reproduces all three selective arms against the frozen receipt.

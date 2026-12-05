@@ -40,7 +40,7 @@ class Certificate:
 
 @dataclass(frozen=True)
 class Decision:
-    certified: int
+    covered: int
     reads: int
     query: int | None
 
@@ -48,7 +48,10 @@ class Decision:
 class Calibration:
     """Use a uniform version space and unit-cost deterministic sensor reads."""
 
-    def __init__(self, data):
+    def __init__(self, data, *, mode="full"):
+        if mode not in ("full", "selective"):
+            raise ValueError("mode must be full or selective")
+        self.mode = mode
         required = {
             "models", "anchors", "target", "initial_queries", "adaptive_queries",
             "reserve", "max_adaptive_reads",
@@ -71,6 +74,7 @@ class Calibration:
         if type(self.budget) is not int or not 0 <= self.budget <= len(self.queries):
             raise ValueError("max_adaptive_reads must be between zero and the number of legal queries")
         self._policies = {}
+        self._partial_policies = {}
         self._decisions = {}
 
     def _tables(self, value, label):
@@ -81,25 +85,39 @@ class Calibration:
             raise ValueError(f"{label} must not contain duplicate tables")
         return tables
 
-    def _certificate(self, version):
-        if version in self._policies:
-            return self._policies[version]
+    def _candidate_decoders(self, version):
         high = reduce(or_, version)
         low = self.full ^ reduce(and_, version)
-        certificate = None
         for anchor, high_anchor in enumerate(self.anchors):
             outcomes = []
+            complete = True
             for anchor_states, probe_states in product((self.full ^ high_anchor, high_anchor), (low, high)):
                 states = anchor_states & probe_states
                 yes = states & self.target
-                if yes and yes != states:
-                    break
-                outcomes.append(int(bool(yes)) if states else None)
-            else:
-                certificate = Certificate(anchor, tuple(outcomes))
-                break
-        self._policies[version] = certificate
-        return certificate
+                conflict = bool(yes and yes != states)
+                complete &= not conflict
+                outcomes.append(int(bool(yes)) if states and not conflict else None)
+            yield Certificate(anchor, tuple(outcomes)), complete
+
+    def _certificate(self, version):
+        if version not in self._policies:
+            self._policies[version] = next(
+                (policy for policy, complete in self._candidate_decoders(version) if complete), None
+            )
+        return self._policies[version]
+
+    def _partial_policy(self, version):
+        if version not in self._partial_policies:
+            def answered_pairs(policy):
+                anchor = self.anchors[policy.anchor]
+                return sum(
+                    policy.decoder[2 * bit(anchor, world) + bit(model, world)] is not None
+                    for model in version for world in range(self.width)
+                )
+
+            choices = ((policy, answered_pairs(policy)) for policy, _ in self._candidate_decoders(version))
+            self._partial_policies[version] = max(choices, key=lambda choice: choice[1])
+        return self._partial_policies[version]
 
     @staticmethod
     def _split(version, query):
@@ -117,23 +135,55 @@ class Calibration:
     def _targeted(self, version, remaining):
         key = (version, remaining)
         if key not in self._decisions:
-            if self._certificate(version) is not None:
-                result = Decision(len(version), 0, None)
-            elif not remaining or not self._possible(version):
-                result = Decision(0, 0, None)
+            if self.mode == "selective":
+                _, covered = self._partial_policy(version)
+                stop = Decision(covered, 0, None)
             else:
-                options = []
+                certified = self._certificate(version) is not None
+                if certified or not remaining or not self._possible(version):
+                    result = Decision(len(version) if certified else 0, 0, None)
+                    self._decisions[key] = result
+                    return result
+                stop = None
+
+            options = [stop] if stop is not None else []
+            if remaining and (stop is None or stop.covered < len(version) * self.width):
                 for query, low, high in self._splits(version):
                     children = (self._targeted(low, remaining - 1), self._targeted(high, remaining - 1))
                     options.append(Decision(
-                        sum(child.certified for child in children),
+                        sum(child.covered for child in children),
                         len(version) + sum(child.reads for child in children),
                         query,
                     ))
-                result = min(options, key=lambda item: (-item.certified, item.reads, item.query),
-                             default=Decision(0, 0, None))
-            self._decisions[key] = result
+            self._decisions[key] = min(
+                options, key=lambda item: (-item.covered, item.reads, item.query if item.query is not None else -1),
+                default=Decision(0, 0, None),
+            )
         return self._decisions[key]
+
+    def _information_query(self, version):
+        choices = ((min(len(low), len(high)), -query) for query, low, high in self._splits(version))
+        best = max(choices, default=None)
+        return -best[1] if best is not None else None
+
+    def _selective_result(self, result, version, remaining):
+        certificate, covered = self._partial_policy(version)
+        compatible = len(version) * self.width
+        result["coverage"] = {
+            "answerable_pairs": covered,
+            "compatible_pairs": compatible,
+            "world_count": self.width,
+        }
+        query = self._targeted(version, remaining).query
+        if query is not None:
+            if result["strategy"] == "information":
+                query = self._information_query(version)
+            return result | {"status": "query", "next_query": query}
+        status = "certified" if covered == compatible else "partial" if covered else "abstained"
+        return result | {
+            "status": status,
+            "certificate": {"anchor": certificate.anchor, "decoder": list(certificate.decoder)},
+        }
 
     def _history(self, observations):
         if not isinstance(observations, list):
@@ -167,10 +217,15 @@ class Calibration:
             "reads": len(observations),
             "remaining_models": [index for index, model in enumerate(self.models) if model in version],
         }
+        if self.mode == "selective":
+            result["mode"] = self.mode
         if not version:
             return result | {"status": "inconsistent"}
         if len(observations) < len(self.initial):
             return result | {"status": "query", "next_query": self.initial[len(observations)]}
+        remaining = self.budget - (len(observations) - len(self.initial))
+        if self.mode == "selective":
+            return self._selective_result(result, version, remaining)
         certificate = self._certificate(version)
         if certificate is not None:
             return result | {
@@ -179,15 +234,12 @@ class Calibration:
             }
         if not self._possible(version):
             return result | {"status": "impossible"}
-        remaining = self.budget - (len(observations) - len(self.initial))
         if not remaining:
             return result | {"status": "budget_exhausted"}
         if strategy == "targeted":
             query = self._targeted(version, remaining).query
         else:
-            choices = ((min(len(low), len(high)), -query) for query, low, high in self._splits(version))
-            best = max(choices, default=None)
-            query = -best[1] if best is not None else None
+            query = self._information_query(version)
         if query is None:
             return result | {"status": "unresolved"}
         return result | {"status": "query", "next_query": query}
@@ -202,13 +254,18 @@ class Calibration:
             query = result["next_query"]
             observations.append([query, bit(truth, query)])
         errors = None
-        if result["status"] == "certified":
-            certificate = result["certificate"]
-            anchor = self.anchors[certificate["anchor"]]
-            decoder = certificate["decoder"]
+        if self.mode == "selective":
+            predictions = self._reserve_predictions(result.get("certificate"), truth)
+            result["reserve_answered"] = [world for world, value in predictions.items() if value is not None]
+            result["reserve_abstentions"] = [world for world, value in predictions.items() if value is None]
             errors = [
-                world for world in self.reserve
-                if decoder[2 * bit(anchor, world) + bit(truth, world)] != bit(self.target, world)
+                world for world, value in predictions.items()
+                if value is not None and value != bit(self.target, world)
+            ]
+        elif result["status"] == "certified":
+            errors = [
+                world for world, value in self._reserve_predictions(result["certificate"], truth).items()
+                if value != bit(self.target, world)
             ]
         return result | {
             "observations": observations,
@@ -216,3 +273,10 @@ class Calibration:
             "reserve_errors": errors,
             "true_model_in_class": truth in self.models,
         }
+
+    def _reserve_predictions(self, certificate, truth):
+        if certificate is None:
+            return dict.fromkeys(self.reserve)
+        anchor = self.anchors[certificate["anchor"]]
+        decoder = certificate["decoder"]
+        return {world: decoder[2 * bit(anchor, world) + bit(truth, world)] for world in self.reserve}

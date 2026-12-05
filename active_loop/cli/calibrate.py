@@ -23,9 +23,10 @@ def main(argv=None):
     for action in (plan, simulate):
         action.add_argument("config", type=Path)
         action.add_argument("--strategy", choices=STRATEGIES, default="targeted")
+        action.add_argument("--selective", action="store_true", help="allow abstention per deployment branch")
     args = parser.parse_args(argv)
     try:
-        planner = Calibration(load(args.config))
+        planner = Calibration(load(args.config), mode="selective" if args.selective else "full")
         if args.action == "plan":
             observations = load(args.observations) if args.observations else []
             result = planner.recommend(observations, args.strategy)

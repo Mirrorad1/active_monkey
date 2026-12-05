@@ -1,6 +1,6 @@
 # Motor anchor research checkpoint
 
-**Phase:** Exp 297 complete. Selective decisions recover coverage inside an explicit sensor-fault envelope.
+**Phase:** The public calibration command supports opt-in selective deployment.
 
 **Question:** At a fixed information budget, which motor facts should an agent receive before it interacts with a partially observable world?
 
@@ -80,6 +80,10 @@ The retained CPU run took about 0.04 seconds and made zero model calls. The same
 
 The adaptive method made 12 errors on 250 answers in the outside-class audit. Fixed selective made two on 231. These failures are part of the deployment boundary, and more answered worlds carry more exposure outside the supplied class. Same-config replay matches apart from timings. The retained local run took about 0.06 seconds and used zero model calls.
 
+## Selective command integration
+
+The [finite calibration command](finite-calibration.md) exposes partial decoders with `--selective`. It reports answerable model/world pairs and separates answer, abstention, and error lists on the reserve bank. The public API replays all 2376 modeled and 231 outside-envelope arm/scenario outcomes for the three selective Exp 297 arms. It matches exact decoders, calibration traces, and held-out masks. The default full-task mode also reproduces all 7840 frozen adaptive traces from Exp 295.
+
 ## Next block
 
-Add selective operation to the reusable calibration command as an explicit opt-in. Keep the complete-certificate mode and Exp 295 compatibility fixtures. Each selective output should include its partial decoder and the world/model scope, and simulations should count abstentions separately from failures. Reproduce the frozen Exp 297 branch choices and reserve masks through the public interface. A follow-up research cycle can then budget ambiguity checks or compare declared fault envelopes. The current goal-driven cycle supplies continuation without a separate recurring scheduler.
+Study how to choose a fault envelope with limited calibration access. Use the public tool to compare declared envelopes with the same labelled observations and deployment worlds, with a separately frozen set of faults outside each envelope. Quantify when broadening protection trades too much coverage for safety and whether a cheap new diagnostic observation separates previously hidden faults. Keep calibration, envelope selection, and reserve scoring disjoint. The goal-driven cycle supplies continuation.
