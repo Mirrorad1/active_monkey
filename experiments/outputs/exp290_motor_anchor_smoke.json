@@ -1,0 +1,86 @@
+{
+  "cells": [
+    {
+      "anchor_counts": [
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "bits": [
+        1,
+        1
+      ],
+      "budget": 2,
+      "mix": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "prior": [
+        5,
+        3,
+        3,
+        5
+      ],
+      "relevance": [
+        "3/5",
+        "7/10"
+      ],
+      "residual_bits": [
+        0.1452946922319813,
+        0.5032074433288432
+      ],
+      "selectors": {
+        "candidate": [
+          1
+        ],
+        "fixed_scan": [
+          0
+        ],
+        "fixed_wait": [
+          1
+        ],
+        "predictive": [
+          0
+        ],
+        "random": [
+          0,
+          1
+        ],
+        "residual": [
+          1
+        ],
+        "task_only": [
+          1
+        ]
+      },
+      "structure": "gated",
+      "values": {
+        "candidate": "1",
+        "fixed_scan": "1",
+        "fixed_wait": "1",
+        "full": "1",
+        "oracle": "1",
+        "predictive": "1",
+        "random": "1",
+        "residual": "1",
+        "task_only": "1",
+        "zero": "1"
+      }
+    }
+  ],
+  "cpu_seconds": 0.002484999999999994,
+  "scope": "excluded timing smoke",
+  "source_sha256": {
+    "exp290_motor_anchor_transfer.py": "ecb6b4b916466fb1e528b200d18350f74a0d5471cc7b5ec6065ae63c67673abd",
+    "motor_anchor_development.py": "5b0b25bef9387cd561af1e9240aa2318827c66ac1a061de4a279a42efcbea4d0",
+    "motor_anchor_pilot.py": "16a763aa0c67cd2d05cc4f5d6d8808abddcede308503ea7cc97756ec1ab8df30"
+  },
+  "wall_seconds": 0.0030113747343420982
+}

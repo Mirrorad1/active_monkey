@@ -1,10 +1,10 @@
 # Motor anchor research checkpoint
 
-**Phase:** Development comparison complete. Next block freezes the held-out comparison.
+**Phase:** Exp 290 complete. The product rule failed its transfer gate.
 
 **Question:** At a fixed information budget, which motor facts should an agent receive before it interacts with a partially observable world?
 
-**Scope:** The user approved the [Codex-led charter](../superpowers/specs/2026-12-04-motor-anchor-research-design.md) on 2026-12-04. The [pilot plan](../superpowers/plans/2026-12-04-motor-anchor-pilot.md) records the scoped conductor assignment. This block used constructed cases with known answers. It has no numbered experiment or scientific verdict.
+**Scope:** The user approved the [Codex-led charter](../superpowers/specs/2026-12-04-motor-anchor-research-design.md) on 2026-12-04. The [pilot plan](../superpowers/plans/2026-12-04-motor-anchor-pilot.md) records the scoped conductor assignment. The original pilot and development cases are excluded from the Exp 290 verdict.
 
 ## Evidence and replay
 
@@ -28,10 +28,14 @@ The [development plan](motor-anchor-development-plan.md), [runner](../../experim
 
 Two local receipts matched apart from timing. The retained run measured about 2.5 milliseconds wall time excluding startup, with zero model calls. The focused and protocol checks passed 45 tests with one deselection. A single lead block ran these constructed checks. No numbered scientific verdict or detached review was recorded.
 
+## Held-out comparison
+
+[Exp 290](../../EXPERIMENTS.md) used a fixed rule that multiplied task influence by residual anchor uncertainty. The [frozen predeclaration](../../experiments/exp290_motor_anchor_transfer.py) was committed as bb1dfd4. The [raw results](../../experiments/outputs/exp290.txt) cover 72 cells. Detached verification passed the instrument gates and reproduced the negative verdict. Candidate success was 2297/2304, predictive success was 541/576, and the fixed wait and residual-only arms both scored 1. Candidate gains over predictive appeared in 3 of 4 structures. Four of the six required comparator margins missed 1/32. The two candidate losses were correlated delayed-probe cells in the scan-heavy task mixture. Giving the agent the wait fact and letting it scan solved both cells.
+
+All arms reached 1 at two probes, so the comparative signal comes from the one-probe budget. The full retained run took about 44 ms and the second run matched apart from timing. The lead and detached verifier used separate model contexts. The simulations made zero model calls. Reproduce with `uv run --python .venv python -m experiments.exp290_motor_anchor_transfer`.
+
 ## Next block
 
-Read the research inbox and prior art, then freeze a disjoint split for a transfer test. A selector that maximizes the same exact value used to score it on a known test family wins by construction. Fix any fitted parameters on development families and compare transfer on held-out task mixtures and observation structures. Include a baseline that picks the silent bit when one is available, a task-frequency baseline, both fixed anchors, the predictive baseline, and random. Add correlated or mixed terminal payoffs and probe-order constraints so these baselines can disagree. Freeze the loss definition, minimum margin, family aggregation, and probe budgets before confirmation. Cap the first complete local comparison at 30 minutes pending its timing probe.
+Retire the tested product selector. Investigate the benchmark boundary as a separate question. An anchor is sufficient for a finite family if the agent can select an oracle-optimal terminal action on every remaining belief branch. The follow-up will test when one fixed motor fact suffices across all tasks and when different tasks need incompatible facts. Require families that exchange the roles of the actions and a probe constraint that leaves some ambiguity even at the longer budget. Include both fixed-action baselines and a simple coverage-based reference. Keep Exp 290 outcomes and post-hoc diagnostics separate from fresh evaluation.
 
-A deterministic anchor fact `F = f(M)` reduces full-model entropy in expectation by exactly `I(M; F) = H(F)`. At equal entropy, whole-model entropy cannot rank these facts. Use a comparator that ranks predictive information about a frozen set of future observation histories under a fixed probe policy. Verify on the development set that it actually ranks some equally costly facts differently and that the selector can lose on held-out families. Preserve fixed and random anchors as additional comparators. This is a design constraint for the next block, derived from the entropy identity. This block checks the separation on constructed examples. Confirmatory transfer remains untested.
-
-Resume here with one lead block. Keep the eventual independent review separate from design and coding. When a usage cap interrupts a block, save the current phase and evidence paths here and let already-authorized local computations finish within their wall-clock limit.
+Resume here with one lead block and reserve detached review for a new scientific result. Successive sessions have reproduced results, receipts, and checkpoints. Recurring scheduling is pending.

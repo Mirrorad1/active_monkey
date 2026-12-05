@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "reason": "Local committed studies occupy these IDs outside this branch. They are not results imported into this log. Remove each reservation when that study is integrated.",
+  "reservations": [
+    {
+      "number": 279,
+      "commit": "eb26ff5aa6e5bd705e97ac82f58978bf0753b15f",
+      "title": "exp279: joint replay improves stationary toy discrimination",
+      "status": "reserved-on-other-local-ref"
+    },
+    {
+      "number": 280,
+      "commit": "fd43f52d5a9491dbfaf447534d0bb56abd581a2a",
+      "title": "exp280: retention holds narrowly but revision screen fails",
+      "status": "reserved-on-other-local-ref"
+    },
+    {
+      "number": 281,
+      "commit": "bde7bf768bd9c0ddefc20ccee8882bcda8757cf7",
+      "title": "exp281: correct original criterion eligibility without erasing narrower evidence",
+      "status": "reserved-on-other-local-ref"
+    },
+    {
+      "number": 282,
+      "commit": "9321b1149dab014acb8c4e05dc48086d142629bf",
+      "title": "exp282: verify finite-flux CFT note with explicit prior-art limits",
+      "status": "reserved-on-other-local-ref"
+    },
+    {
+      "number": 283,
+      "commit": "72be47202e87298adc9e4d514fcf57336060c0b2",
+      "title": "exp283: report failed growth prediction and five-page lineage audit",
+      "status": "reserved-on-other-local-ref"
+    },
+    {
+      "number": 284,
+      "commit": "a8008f9addeafe2382a6c9927fb27eaef6fc2eb5",
+      "title": "exp284: support repair improves PSR usability but misses sufficiency",
+      "status": "reserved-on-other-local-ref"
+    },
+    {
+      "number": 285,
+      "commit": "d3a860475cacd31e47da51735ff43af8362ac5c8",
+      "title": "exp285: observable history prediction passes against matched controls",
+      "status": "reserved-on-other-local-ref"
+    },
+    {
+      "number": 286,
+      "commit": "77cd5f9b2582a04b47a7c807d2911afea7e0d78d",
+      "title": "exp286: continuous practice passes fixed-bank acquisition test",
+      "status": "reserved-on-other-local-ref"
+    },
+    {
+      "number": 287,
+      "commit": "4f6d9d46138d0ee8eec90af996030fa27276c896",
+      "title": "exp287: progress scheduling misses acquisition and matches uniform",
+      "status": "reserved-on-other-local-ref"
+    },
+    {
+      "number": 288,
+      "commit": "f0dc902142d111e47bb1670811aa531d13b9e32a",
+      "title": "exp288: faster revision misses the stationary-cost requirement",
+      "status": "reserved-on-other-local-ref"
+    },
+    {
+      "number": 289,
+      "commit": "f7935668f489120f4a466bc909aefd1c6b93ff78",
+      "title": "exp289: deliver local replay model and Recall; stop at failed acquisition gate",
+      "status": "reserved-on-other-local-ref"
+    }
+  ]
+}

@@ -18,7 +18,7 @@ window.AM_CHAPTERS = [
   { id:"growth",     act:"VI",  label:"Growth",     question:"Can it notice its worldview is too small?", color:"wall" }
 ];
 
-window.AM_TALLY = { total:278, breakthrough:9, positive:122, wall:65, partial:82, from:4.81, to:4.00 };
+window.AM_TALLY = { total:279, breakthrough:9, positive:122, wall:66, partial:82, from:4.81, to:4.00 };
 
 /* Hero surprise series — logged readings from EXPERIMENTS.md only.
    Exp 1 (held-out English corpus): uniform 4.81 → learned 4.00 bits/char.
@@ -2983,7 +2983,16 @@ window.AM_EXPERIMENTS = [
     result:"All four gates pass on every seed. Strongest baseline max 0.1475 <= analytic history ceiling 0.142857 + 0.03; aggregate history-optimal 0.1418125, solo 0.124875, IID token 0.121875, trail 0.0000625. Oracle success 1.0 and net 0.95 after cost, worst advantage 0.8025 >= 0.70. Static trail 1.0. Blinded verifier independently recomputed and agreed POSITIVE/POSABLE.",
     implication:"The task jointly clears the prior stigmergy-solves-it and advantage-absent walls: public history cannot solve the moving target, but current private information has large cost-surviving value. Rung 2 is licensed: start sender and receiver mappings meaningless and require coordination above no-signal, token-state information, and destruction under receiver-side relabeling. This is task posability, not communication.",
     caveat:"POSITIVE only for POSABILITY, not emergent communication.",
-    trace:{ script:"experiments/exp278_emergent_comm_posability.py", output:"experiments/outputs/exp278.txt" } }
+    trace:{ script:"experiments/exp278_emergent_comm_posability.py", output:"experiments/outputs/exp278.txt" } },
+  { n:290, kind:"wall", chapter:"frontier",
+    title:"A fixed motor anchor beats the decision-weighted rule",
+    one:"An exact finite-world test compares equally informative motor facts.",
+    plain:"We tested a rule for choosing one fact to give an agent before it starts exploring. The rule beat the selector that focused on predicting observations, but always choosing the same fact did better.",
+    setup:"Exact inference across 72 cells with four observation structures, three priors, three task mixtures, and two probe budgets.",
+    result:"NEGATIVE. The candidate beats predictive by 133/2304, but misses four of six required margins. Fixed wait and residual-only reach oracle success throughout.",
+    implication:"A strong simple anchor can erase the advantage over predictive selection in these finite worlds.",
+    caveat:"Constructed deterministic worlds, exact planning, and no lived creature.",
+    trace:{ script:"experiments/exp290_motor_anchor_transfer.py", output:"experiments/outputs/exp290.txt" } }
 ];
 
 /* Narrative beats that sit BETWEEN experiments on the timeline. */
