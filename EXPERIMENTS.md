@@ -10679,3 +10679,15 @@ coalescence synthesis over Exp 275–277.
 - Verifier: agree. Detached raw-only recomputation checked fitted model sets, reserve disjointness, coverage conditions and all frozen verdict gates.
 - Next: Introduce tasks whose correct decision depends on which pair interacts, and compare identification, detection and targeted calibration at their measured costs.
 - trace: `experiments/exp294_motor_anchor_joint_calibration.py`, `experiments/outputs/exp294.txt`, `experiments/outputs/exp294_motor_anchor_joint_calibration_smoke.json`.
+
+## Exp 295 — task-directed calibration saves reads on interaction-sensitive decisions (POSITIVE-SINGLE / NEW INSIGHT)
+
+- Plain: When the task depends on which inputs interfere, a simple interference detector misses decisions the agent could otherwise guarantee. Choosing calibration inputs for the task reaches the same coverage as full identification with fewer reads on average.
+- Setup: `experiments/exp295_motor_anchor_task_calibration.py` crosses 112 supplied sensor functions with 17 original and 18 interaction-sensitive tasks for 3920 cells. Calibration and the common seven-world reserve are disjoint. Compare detection, seven-read identification, an exact known-sensor reference, and two adaptive query rules with the same stopping condition and three-read cap beyond basis. Task-directed dynamic programming optimizes certification count, then total reads under a uniform version-space prior. Frozen at 56375af. A timed preflight projected under the 30-minute ceiling, and local execution used zero model calls.
+- Result: Instrument valid. Exact supports 156 pair cases. Detection supports 18 and full, information, and targeted support 156 each. The full-minus-detection fraction is 23/26 of exact-feasible pair cases, above the 1/10 gate. Targeted and exact coverage match in every cell, and all reserve false flags are zero. Information takes 1069 reads and targeted 970 on feasible pair cases, for 33/52 saved per case against the 1/10 gate. The original cohort retains 503 exact-feasible cases, all covered by detection. Replay matches apart from timings.
+- Implication: Finite-suite evidence. When tasks distinguish interactions, calibration for the decision can avoid some reads used by information-gain selection at the same coverage. This is a benchmark instance of established decision-directed design.
+- Honest caveat: Supplied noiseless finite sensor class and supplied tasks. Only 156 of 2016 pair cases are exact-feasible. The savings are conditional on that cohort, and some individual cases use extra reads.
+- Verdict: POSITIVE-SINGLE / NEW INSIGHT for the task-bank boundary and adaptive cost comparison.
+- Verifier: agree. Detached recomputation checked the full Cartesian suite, decisions, traces, exact feasibility and cost gates.
+- Next: Package the finite calibrator behind a documented command and verify it on a second model family with a frozen holdout.
+- trace: `experiments/exp295_motor_anchor_task_calibration.py`, `experiments/outputs/exp295.txt`, `experiments/outputs/exp295_motor_anchor_task_calibration_smoke.json`.

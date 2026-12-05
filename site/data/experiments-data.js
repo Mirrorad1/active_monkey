@@ -18,7 +18,7 @@ window.AM_CHAPTERS = [
   { id:"growth",     act:"VI",  label:"Growth",     question:"Can it notice its worldview is too small?", color:"wall" }
 ];
 
-window.AM_TALLY = { total:283, breakthrough:9, positive:124, wall:67, partial:83, from:4.81, to:4.00 };
+window.AM_TALLY = { total:284, breakthrough:9, positive:125, wall:67, partial:83, from:4.81, to:4.00 };
 
 /* Hero surprise series — logged readings from EXPERIMENTS.md only.
    Exp 1 (held-out English corpus): uniform 4.81 → learned 4.00 bits/char.
@@ -3028,7 +3028,16 @@ window.AM_EXPERIMENTS = [
     result:"NEGATIVE. Separation and detection both certify 6036 of 22848 task-cells, with no reserve failures. Separation misses both coverage margins.",
     implication:"A five-observation detector matches the exact known-sensor coverage for this task bank.",
     caveat:"The instrument supplies a noiseless parity-plus-one-interaction sensor class.",
-    trace:{ script:"experiments/exp294_motor_anchor_joint_calibration.py", output:"experiments/outputs/exp294.txt" } }
+    trace:{ script:"experiments/exp294_motor_anchor_joint_calibration.py", output:"experiments/outputs/exp294.txt" } },
+  { n:295, kind:"positive", chapter:"frontier",
+    title:"Task-directed calibration saves reads when the interacting pair matters",
+    one:"The adaptive planner certifies the same decisions as the known-sensor reference and spends fewer reads than information-guided calibration.",
+    plain:"When the task depends on which inputs interfere, a simple interference detector misses decisions the agent could otherwise guarantee. Choosing calibration inputs for the task reaches the same coverage as full identification with fewer reads on average.",
+    setup:"3920 cells across 112 sensor functions, 17 original tasks, and 18 pair-specific tasks. Adaptive arms share their stopping rule and budgets.",
+    result:"POSITIVE-SINGLE. Detection certifies 18 of 156 feasible pair cases. Both adaptive arms certify all 156, using 1069 information-guided and 970 task-directed reads.",
+    implication:"The usefulness of learning which sensor model is true depends on the task.",
+    caveat:"Supplied noiseless finite sensor class and supplied tasks.",
+    trace:{ script:"experiments/exp295_motor_anchor_task_calibration.py", output:"experiments/outputs/exp295.txt" } }
 ];
 
 /* Narrative beats that sit BETWEEN experiments on the timeline. */

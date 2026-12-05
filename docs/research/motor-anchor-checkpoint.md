@@ -1,6 +1,6 @@
 # Motor anchor research checkpoint
 
-**Phase:** Exp 294 complete. Joint calibration identifies the sensor; detecting cross-talk already captures the decision gain.
+**Phase:** Exp 295 complete. Interaction-sensitive tasks separate detection from identification, and task-directed calibration saves reads.
 
 **Question:** At a fixed information budget, which motor facts should an agent receive before it interacts with a partially observable world?
 
@@ -60,6 +60,12 @@ The same-config rerun reproduced all recorded fields apart from timing. The reta
 
 A post-run exhaustive check confirms that four basis reads plus one all-input read already match the exact known-sensor coverage across all 112 functions and 17 tasks. In this bank, the existence of cross-talk determines whether the sensor can add useful decisions. Its specific location is immaterial. The run took about 0.12 seconds locally, made zero model calls, and reproduced the same fields apart from timing.
 
+## Task-directed calibration
+
+[Exp 295](../../experiments/exp295_motor_anchor_task_calibration.py) retains all 17 original tasks and adds 18 interaction-sensitive tasks over the same 112 sensor functions. Of 2016 pair-task cells, 156 support an exact policy. Detection certifies 18. Full identification, information-guided calibration, and task-directed calibration certify all 156 with zero reserve failures. On these 156 cases the adaptive methods use 1069 and 970 reads respectively, a task-directed saving of 33/52 reads per case. The original cohort has 503 exact-feasible cases and detection still matches exact coverage there. The [raw adaptive traces](../../experiments/outputs/exp295.txt) and [method note](motor-anchor-task-calibration.md) preserve both cohorts and the cost distribution.
+
+The identical-config rerun matches apart from timing. The retained run took about 0.13 seconds locally and made zero model calls. Replay with `uv run --python .venv python -m experiments.exp295_motor_anchor_task_calibration`.
+
 ## Next block
 
-Move to decisions that are sensitive to which pair interacts. The next test should compare a calibrated detector to a separating panel on a frozen mixture of original tasks and pair-specific nonlinear tasks. Report the extra calibration observations and expected decision benefit, and include a direct task-selective query schedule as a comparator. Keep the original cohort intact and treat any favorable outcome in the extended task bank as a boundary result. Reserve a detached grade and one bounded local run. Recurring scheduling is pending.
+Extract a small reusable command-line tool from the finite calibrator so a researcher can supply sensor hypotheses, legal calibration states, available anchors, and decision targets. Reproduce the frozen Exp 295 traces as a compatibility gate. Demonstrate the tool on a different world or task family with a separately specified holdout. Track calibration cost, abstention, decision errors, and model-class assumptions in the command output. Keep a bounded lead block and independent review for any fresh scientific claim. Recurring scheduling is pending.
