@@ -1,6 +1,6 @@
 # Motor anchor research checkpoint
 
-**Phase:** Excluded feasibility pilot complete. Next block designs the anchor-selector comparison.
+**Phase:** Development comparison complete. Next block freezes the held-out comparison.
 
 **Question:** At a fixed information budget, which motor facts should an agent receive before it interacts with a partially observable world?
 
@@ -22,10 +22,16 @@ uv run --python .venv python -m pytest tests/test_motor_anchor_pilot.py
 
 A fresh managed worktree can use the established environment with `UV_NO_CACHE=1 UV_PROJECT_ENVIRONMENT=/Users/mirro/Projects/active-loop/.venv PYTHONPATH=. uv run --no-sync --python /Users/mirro/Projects/active-loop/.venv python -B -m experiments.motor_anchor_pilot`. The cache flag avoids the read-only shared uv cache, and `--no-sync` protects the established environment.
 
+## Development comparison
+
+The [development plan](motor-anchor-development-plan.md), [runner](../../experiments/motor_anchor_development.py), and [raw receipt](../../experiments/outputs/motor_anchor_development.json) cover three constructed world families and nine family/budget cells. Each fact reveals one bit. With only scan visible and one probe, the decision selector chooses the silent fact and succeeds with probability 1, compared with 7/8 for predictive and no-anchor, and 15/16 for random. Swapping visibility changes predictive success to 5/8 and random success to 13/16 while the decision selector remains at 1. When both probes expose their bits, zero-anchor also reaches 1 with one probe. With zero probes, the decision selector instead picks the fact relevant to the more common task.
+
+Two local receipts matched apart from timing. The retained run measured about 2.5 milliseconds wall time excluding startup, with zero model calls. The focused and protocol checks passed 45 tests with one deselection. A single lead block ran these constructed checks. No numbered scientific verdict or detached review was recorded.
+
 ## Next block
 
-Read the research inbox and prior art, then build a development-only set of finite world families with two or more equally informative motor facts. Vary whether observations reveal differences that matter to a later choice. Before confirmation, freeze a disjoint family split, development task distribution, probe budgets, effect size, and a strongest-baseline comparison. Cap the first complete local comparison at 30 minutes pending its timing probe.
+Read the research inbox and prior art, then freeze a disjoint split for a transfer test. A selector that maximizes the same exact value used to score it on a known test family wins by construction. Fix any fitted parameters on development families and compare transfer on held-out task mixtures and observation structures. Include a baseline that picks the silent bit when one is available, a task-frequency baseline, both fixed anchors, the predictive baseline, and random. Add correlated or mixed terminal payoffs and probe-order constraints so these baselines can disagree. Freeze the loss definition, minimum margin, family aggregation, and probe budgets before confirmation. Cap the first complete local comparison at 30 minutes pending its timing probe.
 
-A deterministic anchor fact `F = f(M)` reduces full-model entropy in expectation by exactly `I(M; F) = H(F)`. At equal entropy, whole-model entropy cannot rank these facts. Use a comparator that ranks predictive information about a frozen set of future observation histories under a fixed probe policy. Verify on the development set that it actually ranks some equally costly facts differently and that the selector can lose on held-out families. Preserve fixed and random anchors as additional comparators. This is a design constraint for the next block, derived from the entropy identity. The pilot did not evaluate any selector.
+A deterministic anchor fact `F = f(M)` reduces full-model entropy in expectation by exactly `I(M; F) = H(F)`. At equal entropy, whole-model entropy cannot rank these facts. Use a comparator that ranks predictive information about a frozen set of future observation histories under a fixed probe policy. Verify on the development set that it actually ranks some equally costly facts differently and that the selector can lose on held-out families. Preserve fixed and random anchors as additional comparators. This is a design constraint for the next block, derived from the entropy identity. This block checks the separation on constructed examples. Confirmatory transfer remains untested.
 
 Resume here with one lead block. Keep the eventual independent review separate from design and coding. When a usage cap interrupts a block, save the current phase and evidence paths here and let already-authorized local computations finish within their wall-clock limit.
