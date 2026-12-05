@@ -18,7 +18,7 @@ window.AM_CHAPTERS = [
   { id:"growth",     act:"VI",  label:"Growth",     question:"Can it notice its worldview is too small?", color:"wall" }
 ];
 
-window.AM_TALLY = { total:291, breakthrough:9, positive:127, wall:72, partial:83, from:4.81, to:4.00 };
+window.AM_TALLY = { total:292, breakthrough:9, positive:128, wall:72, partial:83, from:4.81, to:4.00 };
 
 /* Hero surprise series — logged readings from EXPERIMENTS.md only.
    Exp 1 (held-out English corpus): uniform 4.81 → learned 4.00 bits/char.
@@ -3100,7 +3100,16 @@ window.AM_EXPERIMENTS = [
     result:"NEGATIVE. Shortlist deploys 16 times and full 15. Neither breaches the in-family cap, while the shortlisted policy breaches it on the separate stress family.",
     implication:"Candidate count changes the confidence bound, while stress transfer needs separate evidence.",
     caveat:"Deterministic synthetic faults, overlapping splits, and a supplied guard.",
-    trace:{ script:"experiments/exp302_calibration_shortlist_preflight.py", output:"experiments/outputs/exp302.txt" } }
+    trace:{ script:"experiments/exp302_calibration_shortlist_preflight.py", output:"experiments/outputs/exp302.txt" } },
+  { n:303, kind:"positive", chapter:"frontier",
+    title:"Transcript-specific abstention clears two fault-family caps",
+    one:"The same diagnostic read supports more correct answers than the generic policy after four answer checks are suppressed.",
+    plain:"The controller learned when to skip four specific answers that had gone wrong before. On fresh faults it stayed within both error limits and answered more questions correctly than the generic controller.",
+    setup:"Two frozen one-read query maps and two masked variants. Sixteen matched splits of fresh window and spike faults, plus disjoint stress.",
+    result:"POSITIVE-SINGLE. Joint deploys every time, with zero held-out failures and 34.0 percent more pooled correct answers than generic.",
+    implication:"Four learned answer suppressions preserve observed correct answers. The window-only ablation chooses the same policy.",
+    caveat:"Synthetic sensor tables, overlapping splits, and a supplied guard.",
+    trace:{ script:"experiments/exp303_calibration_family_caps.py", output:"experiments/outputs/exp303.txt" } }
 ];
 
 /* Narrative beats that sit BETWEEN experiments on the timeline. */

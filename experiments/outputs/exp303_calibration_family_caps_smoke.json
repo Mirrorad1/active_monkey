@@ -1,0 +1,53 @@
+{
+  "bank_sizes": {
+    "spike": 996,
+    "stress": 592,
+    "window": 1128
+  },
+  "conservative_16_split_wall_projection_seconds": 7.503547325730324,
+  "cpu_seconds": 0.45952800000000005,
+  "full_receipt_sha256": "29a7d208f61c4fb18659fe3c1b48abcd6fe8303ad29c42128355ec72ac0ca974",
+  "full_wall_budget_seconds": 1800,
+  "preflight": {
+    "spike": {
+      "development_failures": [
+        70,
+        50,
+        0,
+        0
+      ],
+      "projected_rate": "1/8",
+      "sizing": [
+        498,
+        63,
+        92
+      ]
+    },
+    "window": {
+      "development_failures": [
+        66,
+        58,
+        0,
+        0
+      ],
+      "projected_rate": "1/8",
+      "sizing": [
+        564,
+        71,
+        102
+      ]
+    }
+  },
+  "scope": "one frozen split for timing",
+  "source_sha256": {
+    "exp299_calibration_diagnostic_access.py": "8b1fcdad1e5beb8f73b2224673dcd649737b91316cb8e7edf7ad0b02c976ac02",
+    "exp300.txt": "58f84ca0075ddcf1257037b4b55e69b0cc7a833b729fa3fe4b49efcfbd2196cd",
+    "exp300_calibration_layout_frontier.py": "75a7ca432fab76c7e2e2965019061240ca8b2313b6c1d9d1ab0fa3690523d2a6",
+    "exp301.txt": "1718fa008a396c5da24ad99e5933787616169bfa288137f066682b294deada54",
+    "exp301_calibration_error_budget.py": "8512773bec314494da46c04ec8243f12753593a353421251732353772a85c737",
+    "exp302.txt": "3dfc01a02a6afeae48226729e820188722f25b60b04d5fa7a10cc75a85bffdbd",
+    "exp302_calibration_shortlist_preflight.py": "e4c9f71ebc1916e71529271196d3cb6d5284cccde0bc75ecaff6b1a77deb8361",
+    "exp303_calibration_family_caps.py": "68415eb9e084244021ee642ae9f3d4de87a7aa70d0dc82339a9a391bedc728e4"
+  },
+  "wall_seconds": 0.46897170785814524
+}

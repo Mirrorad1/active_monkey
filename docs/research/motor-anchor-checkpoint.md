@@ -114,6 +114,14 @@ The post-run feasibility check explains why this split cannot qualify: with 48 t
 
 The shortlist produces 121829 correct answers across pooled repetitions, versus 103866 for the full library. The shortlist selects the same policy every time and that policy breaches the cap on the disjoint stress family. Raw scores and split selections are in [Exp 302's receipt](../../experiments/outputs/exp302.txt). The [method note](motor-anchor-shortlist-preflight.md) distinguishes cap feasibility, the measured comparative gate, and stress transfer.
 
+## Evidence for two fault families
+
+[Exp 303](../../experiments/exp303_calibration_family_caps.py) freezes two one-read query maps and one masked variant of each. A mask withholds a specific task and reserve position when the basis readings and diagnostic signal match a development error. The targeted mask withholds four such answers, all at position 9. On the full fresh window, spike and stress banks, it removes 172, 310 and 262 wrong answers from the targeted map and preserves every observed correct answer. [Raw outcomes and partitions](../../experiments/outputs/exp303.txt).
+
+Each of the 16 paired splits samples 564 of 1128 window tables and 498 of 996 spike tables. Joint selection chooses the masked targeted policy every time. It has no held-out cap breaches. The total of 498880 correct answers exceeds generic's 372188 by 34.0%, with a gain in both families. The second cap excludes the unmasked policies in every split. The window-only ablation still chooses the same masked policy. The disjoint 592-table stress bank has zero observed failures for the selected policy. The 95% simultaneous bound applies per split to the declared banks. Stress and repetition counts are descriptive. The retained run takes 1.19 seconds locally and the replay matches apart from timing.
+
+The statistical framing follows established simultaneous risk control. This experiment uses exact hypergeometric bounds for finite sensor populations and fixed answer suppression on observable transcripts. [Learn Then Test, Section 2.4](https://arxiv.org/abs/2110.01052).
+
 ## Next block
 
-Stop treating candidate-count reduction as a substitute for cross-family evidence. Test a policy that is required to clear a separately sized bound on each of two declared fault families. Preflight every family and the joint multiplicity adjustment before running confirmation. Use Exp 301 and Exp 302 scores as development only. Reserve a genuinely untouched fault family for descriptive stress, and compare useful answers against a cheap abstention or generic reference. Track any change to sensing access separately.
+Test whether observed-error suppression can be replaced by checking every reserve bit value consistent with a fixed diagnostic transcript. Measure coverage and correctness against the Exp 303 mask and the generic policy while holding tasks, query maps and sensing access fixed. Account for any observed coverage loss from the wider set of admissible assignments.
