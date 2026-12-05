@@ -10703,3 +10703,15 @@ coalescence synthesis over Exp 275–277.
 - Verifier: agree. Detached output-only replay checked the model family, held-out worlds, query and decoder decisions, and frozen verdict conditions.
 - Next: Preserve both finite families and evaluate a deliberately noisy or misspecified setting with the same coverage, safety, and cost measurements.
 - trace: `experiments/exp296_calibration_limit_switch.py`, `experiments/outputs/exp296.txt`, `experiments/outputs/exp296_calibration_limit_switch_smoke.json`.
+
+## Exp 297 — selective decisions recover coverage inside a bounded sensor-fault envelope (POSITIVE-SINGLE / NEW INSIGHT)
+
+- Plain: When a sensor fault makes an answer ambiguous, the agent can abstain on that observation and still answer other observations. This preserved more useful answers than abstaining on the entire task.
+- Setup: `experiments/exp297_calibration_selective_guard.py` uses 18 supplied limit-switch sensors, 11 tasks, four fault scenarios, and five reserve positions for 3960 opportunities. Guarded versions include the clean, early-high, late-low, and combined fault tables, deduplicated to 68 models. Fixed arms share the 0, 4, 6 transcript. Adaptive selective optimizes safe answered worlds first, then reads, with the option to stop. Certify across all ten worlds. Frozen at 4ab9b10. Timed preflight projected under the 30-minute ceiling. The local batch used zero model calls.
+- Result: Instrument valid. Guarded full, fixed selective, and adaptive selective answer 1080, 2346, and 2392 opportunities with zero in-envelope errors. Fixed selective gains 1266 answers, beyond the 1/10 gate. Nominal full has 58 errors. Adaptive saves 150 reads over 198 cells with 46 more answers than fixed. The out-of-envelope audit yields 12 errors among 250 adaptive answers and two among 231 fixed answers. Replay matches apart from timings.
+- Implication: Finite-suite evidence that a branch-level abstention rule and a cost-aware query policy recover useful coverage under the supplied fault envelope. The fault envelope is explicit because reserve-only changes can pass every legal calibration check.
+- Honest caveat: Supplied deterministic sensor tables and a specified fault envelope. Errors outside that envelope remain possible. The outside audit represents one prescribed change.
+- Verdict: POSITIVE-SINGLE / NEW INSIGHT for the selective deployment and bounded calibration comparison.
+- Verifier: agree. Detached replay checked the guarded model sets, calibration choices, partial decoders, and reserve masks against the frozen gates.
+- Next: Expose partial decoders through the reusable command with opt-in scope and replay these traces through that interface.
+- trace: `experiments/exp297_calibration_selective_guard.py`, `experiments/outputs/exp297.txt`, `experiments/outputs/exp297_calibration_selective_guard_smoke.json`.

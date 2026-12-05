@@ -18,7 +18,7 @@ window.AM_CHAPTERS = [
   { id:"growth",     act:"VI",  label:"Growth",     question:"Can it notice its worldview is too small?", color:"wall" }
 ];
 
-window.AM_TALLY = { total:285, breakthrough:9, positive:126, wall:67, partial:83, from:4.81, to:4.00 };
+window.AM_TALLY = { total:286, breakthrough:9, positive:127, wall:67, partial:83, from:4.81, to:4.00 };
 
 /* Hero surprise series — logged readings from EXPERIMENTS.md only.
    Exp 1 (held-out English corpus): uniform 4.81 → learned 4.00 bits/char.
@@ -3046,7 +3046,16 @@ window.AM_EXPERIMENTS = [
     result:"POSITIVE-SINGLE. Targeted certifies 71 with 366 reads. Information certifies 68 with 371 reads. In-class reserve errors are zero.",
     implication:"The transfer advantage is small, and a forced-high error outside the sensor family breaks some certificates.",
     caveat:"Constructed deterministic limit-switch tables and a supplied finite model class.",
-    trace:{ script:"experiments/exp296_calibration_limit_switch.py", output:"experiments/outputs/exp296.txt" } }
+    trace:{ script:"experiments/exp296_calibration_limit_switch.py", output:"experiments/outputs/exp296.txt" } },
+  { n:297, kind:"positive", chapter:"frontier",
+    title:"Branch-level abstention recovers decisions under declared sensor faults",
+    one:"Selective certificates answer only the observation branches that agree across compatible models.",
+    plain:"When a sensor fault makes an answer ambiguous, the agent can abstain on that observation and still answer other observations. This preserved more useful answers than abstaining on the entire task.",
+    setup:"198 sensor-task cells and 3960 held-out world/scenario opportunities. Fixed arms share calibration reads. Adaptive selective may choose up to two additional reads.",
+    result:"POSITIVE-SINGLE. Guarded full answers 1080, fixed selective 2346, and adaptive selective 2392, all with zero errors inside the declared fault class.",
+    implication:"Partial decisions preserve coverage under the modeled faults, while outside-class errors remain possible.",
+    caveat:"Supplied deterministic sensor tables and a specified fault envelope.",
+    trace:{ script:"experiments/exp297_calibration_selective_guard.py", output:"experiments/outputs/exp297.txt" } }
 ];
 
 /* Narrative beats that sit BETWEEN experiments on the timeline. */

@@ -1,6 +1,6 @@
 # Motor anchor research checkpoint
 
-**Phase:** Reusable calibration command delivered. Exp 296 passes the transfer gate on a limit-switch sensor family.
+**Phase:** Exp 297 complete. Selective decisions recover coverage inside an explicit sensor-fault envelope.
 
 **Question:** At a fixed information budget, which motor facts should an agent receive before it interacts with a partially observable world?
 
@@ -74,6 +74,12 @@ The [finite calibration command](finite-calibration.md) ships a planner and a si
 
 The retained CPU run took about 0.04 seconds and made zero model calls. The same-config replay matches apart from timing. The command also reproduced a concrete transfer case with a three-read certificate and no reserve errors. The information arm spent the same three reads and abstained.
 
+## Selective fault protection
+
+[Exp 297](../../experiments/exp297_calibration_selective_guard.py) extends the positional sensor models with an early stuck-high read, a late stuck-low read, and both. These faults leave every calibration reading unchanged. On 3960 held-out world/scenario opportunities, the guarded full-task policy answers 1080 and the guarded selective policy answers 2346 on the identical fixed transcript. Adaptive selective answers 2392 while reducing total reads from 594 to 444 over 198 base cells. All guarded arms make zero errors in the supplied fault envelope. Nominal full has 58 errors. The [raw results](../../experiments/outputs/exp297.txt) and [method note](motor-anchor-selective-guard.md) retain the performance of the uncalibrated arm and the separate out-of-envelope results.
+
+The adaptive method made 12 errors on 250 answers in the outside-class audit. Fixed selective made two on 231. These failures are part of the deployment boundary, and more answered worlds carry more exposure outside the supplied class. Same-config replay matches apart from timings. The retained local run took about 0.06 seconds and used zero model calls.
+
 ## Next block
 
-Test a stronger deployment guarantee with explicit calibration noise or model-set misspecification. Preserve the current clean deterministic cases as compatibility fixtures. Focus the follow-up on whether a bounded query strategy can detect or tolerate a wrong sensor class while retaining useful coverage. Track false claims, abstentions, and query cost jointly. The existing goal-driven conversation supplies the current wake cycle. A separate scheduler has yet to be installed.
+Add selective operation to the reusable calibration command as an explicit opt-in. Keep the complete-certificate mode and Exp 295 compatibility fixtures. Each selective output should include its partial decoder and the world/model scope, and simulations should count abstentions separately from failures. Reproduce the frozen Exp 297 branch choices and reserve masks through the public interface. A follow-up research cycle can then budget ambiguity checks or compare declared fault envelopes. The current goal-driven cycle supplies continuation without a separate recurring scheduler.
