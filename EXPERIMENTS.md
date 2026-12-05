@@ -10857,5 +10857,6 @@ the historical entries and archived receipts intact.
 Replay the historical Exp 296 receipt from published result commit
 `2b4363c983d0` to reproduce its raw read traces and source hashes. At the PR
 tip, the targeted planner stops before spending reads that cannot yield a
-certificate. This changes 72 targeted traces in a replay of Exp 296. The
-reported summary and verdict match the archived receipt.
+certificate. This changes 72 targeted traces in a replay of Exp 296 and reduces
+targeted reads from 366 to 279. Certification coverage, reserve errors, and the
+verdict match the archived receipt.

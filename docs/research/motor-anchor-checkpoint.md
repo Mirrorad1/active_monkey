@@ -72,7 +72,7 @@ The [finite calibration command](finite-calibration.md) ships a planner and a si
 
 [Exp 296](../../experiments/exp296_calibration_limit_switch.py) uses 18 threshold-and-dropout sensors and 11 position tasks. Task-directed calibration certifies 71 of 198 cases, information-guided 68, fixed 69, and no adaptive reads 54. All legal reads also certify 71. Read totals are 366, 371, 594, 198 and 990 respectively. No arm has an in-class reserve error. A forced-high reading on an unqueried reserve position causes failures in 17 targeted certificates and 14 information certificates. The frozen coverage gain of three passes, and its narrow margin and sensor-class boundary remain material. See the [raw results](../../experiments/outputs/exp296.txt).
 
-The retained CPU run took about 0.04 seconds and made zero model calls. The same-config replay matches apart from timing. The command also reproduced a concrete transfer case with a three-read certificate and no reserve errors. The information arm spent the same three reads and abstained.
+The retained CPU run took about 0.04 seconds and made zero model calls. Replay at the archived result commit `2b4363c983d0` matches apart from timing. The [provenance addendum](../../EXPERIMENTS.md#motor-anchor-provenance-addendum) records how the later planner changes the read trace. The command also reproduced a concrete transfer case with a three-read certificate and no reserve errors. The information arm spent the same three reads and abstained.
 
 ## Selective fault protection
 
