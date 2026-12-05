@@ -10691,3 +10691,15 @@ coalescence synthesis over Exp 275–277.
 - Verifier: agree. Detached recomputation checked the full Cartesian suite, decisions, traces, exact feasibility and cost gates.
 - Next: Package the finite calibrator behind a documented command and verify it on a second model family with a frozen holdout.
 - trace: `experiments/exp295_motor_anchor_task_calibration.py`, `experiments/outputs/exp295.txt`, `experiments/outputs/exp295_motor_anchor_task_calibration_smoke.json`.
+
+## Exp 296 — decision-directed calibration transfers to a position switch (POSITIVE-SINGLE / NEW INSIGHT)
+
+- Plain: The reusable calibrator carried over to a position switch with uncertain triggering and possible missed readings. It guaranteed three more cases than the information-guided strategy using slightly fewer calibration readings overall.
+- Setup: `experiments/exp296_calibration_limit_switch.py` uses the public calibrator over 18 deterministic threshold-and-dropout sensors and 11 tasks. Both adaptive methods observe state 0 and may then take two even-position readings. Fixed, no-adaptive, and all-legal references share the task, anchor, and model sets. Five odd positions are reserved for deployment. The provided anchors and decision functions are binary. Frozen at f6cf3dd. A timed preflight projected below the 30-minute hard ceiling. The local run used zero model calls.
+- Result: Instrument valid. Across 198 pairs, targeted certifies 71 with 366 reads, information 68 with 371, fixed 69 with 594, no-adaptive 54 with 198, and all-legal 71 with 990. Every in-class reserve error count is zero. The coverage advantage of three meets the frozen threshold exactly. The descriptive forced-high shift breaks 17 targeted certificates and 14 information certificates. Replay matches apart from timings.
+- Implication: Finite-suite evidence that the same tool can transfer beyond parity sensors. A certificate is conditional on the supplied sensor family. With the forced-high error confined to a reserve state, legal calibration cannot identify the shift in this design.
+- Honest caveat: Constructed deterministic limit-switch tables and a supplied finite model class. The targeted advantage is small and exactly at the gate. The out-of-class audit represents one specified failure mode.
+- Verdict: POSITIVE-SINGLE / NEW INSIGHT for the bounded transfer comparison.
+- Verifier: agree. Detached output-only replay checked the model family, held-out worlds, query and decoder decisions, and frozen verdict conditions.
+- Next: Preserve both finite families and evaluate a deliberately noisy or misspecified setting with the same coverage, safety, and cost measurements.
+- trace: `experiments/exp296_calibration_limit_switch.py`, `experiments/outputs/exp296.txt`, `experiments/outputs/exp296_calibration_limit_switch_smoke.json`.

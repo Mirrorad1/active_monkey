@@ -18,7 +18,7 @@ window.AM_CHAPTERS = [
   { id:"growth",     act:"VI",  label:"Growth",     question:"Can it notice its worldview is too small?", color:"wall" }
 ];
 
-window.AM_TALLY = { total:284, breakthrough:9, positive:125, wall:67, partial:83, from:4.81, to:4.00 };
+window.AM_TALLY = { total:285, breakthrough:9, positive:126, wall:67, partial:83, from:4.81, to:4.00 };
 
 /* Hero surprise series — logged readings from EXPERIMENTS.md only.
    Exp 1 (held-out English corpus): uniform 4.81 → learned 4.00 bits/char.
@@ -3037,7 +3037,16 @@ window.AM_EXPERIMENTS = [
     result:"POSITIVE-SINGLE. Detection certifies 18 of 156 feasible pair cases. Both adaptive arms certify all 156, using 1069 information-guided and 970 task-directed reads.",
     implication:"The usefulness of learning which sensor model is true depends on the task.",
     caveat:"Supplied noiseless finite sensor class and supplied tasks.",
-    trace:{ script:"experiments/exp295_motor_anchor_task_calibration.py", output:"experiments/outputs/exp295.txt" } }
+    trace:{ script:"experiments/exp295_motor_anchor_task_calibration.py", output:"experiments/outputs/exp295.txt" } },
+  { n:296, kind:"positive", chapter:"frontier",
+    title:"A finite calibration command transfers to position switches",
+    one:"The reusable planner reproduces the frozen adaptive traces and certifies additional cases in a different sensor family.",
+    plain:"The reusable calibrator carried over to a position switch with uncertain triggering and possible missed readings. It guaranteed three more cases than the information-guided strategy using slightly fewer calibration readings overall.",
+    setup:"198 cases across 18 deterministic sensors and 11 tasks. The two adaptive methods share an even-position query set, and odd positions are held out.",
+    result:"POSITIVE-SINGLE. Targeted certifies 71 with 366 reads. Information certifies 68 with 371 reads. In-class reserve errors are zero.",
+    implication:"The transfer advantage is small, and a forced-high error outside the sensor family breaks some certificates.",
+    caveat:"Constructed deterministic limit-switch tables and a supplied finite model class.",
+    trace:{ script:"experiments/exp296_calibration_limit_switch.py", output:"experiments/outputs/exp296.txt" } }
 ];
 
 /* Narrative beats that sit BETWEEN experiments on the timeline. */

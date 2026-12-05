@@ -1,6 +1,6 @@
 # Motor anchor research checkpoint
 
-**Phase:** Exp 295 complete. Interaction-sensitive tasks separate detection from identification, and task-directed calibration saves reads.
+**Phase:** Reusable calibration command delivered. Exp 296 passes the transfer gate on a limit-switch sensor family.
 
 **Question:** At a fixed information budget, which motor facts should an agent receive before it interacts with a partially observable world?
 
@@ -66,6 +66,14 @@ A post-run exhaustive check confirms that four basis reads plus one all-input re
 
 The identical-config rerun matches apart from timing. The retained run took about 0.13 seconds locally and made zero model calls. Replay with `uv run --python .venv python -m experiments.exp295_motor_anchor_task_calibration`.
 
+## Reusable command and transfer
+
+The [finite calibration command](finite-calibration.md) ships a planner and a simulator with a shared calibration path. Commit 3461636 replays all 7840 adaptive traces from Exp 295 through the new core. The plan command takes only the supplied sensor family and prior observations. The simulator separately supplies the true outputs and checks errors on reserve states, including for sensors from outside the supplied class.
+
+[Exp 296](../../experiments/exp296_calibration_limit_switch.py) uses 18 threshold-and-dropout sensors and 11 position tasks. Task-directed calibration certifies 71 of 198 cases, information-guided 68, fixed 69, and no adaptive reads 54. All legal reads also certify 71. Read totals are 366, 371, 594, 198 and 990 respectively. No arm has an in-class reserve error. A forced-high reading on an unqueried reserve position causes failures in 17 targeted certificates and 14 information certificates. The frozen coverage gain of three passes, and its narrow margin and sensor-class boundary remain material. See the [raw results](../../experiments/outputs/exp296.txt).
+
+The retained CPU run took about 0.04 seconds and made zero model calls. The same-config replay matches apart from timing. The command also reproduced a concrete transfer case with a three-read certificate and no reserve errors. The information arm spent the same three reads and abstained.
+
 ## Next block
 
-Extract a small reusable command-line tool from the finite calibrator so a researcher can supply sensor hypotheses, legal calibration states, available anchors, and decision targets. Reproduce the frozen Exp 295 traces as a compatibility gate. Demonstrate the tool on a different world or task family with a separately specified holdout. Track calibration cost, abstention, decision errors, and model-class assumptions in the command output. Keep a bounded lead block and independent review for any fresh scientific claim. Recurring scheduling is pending.
+Test a stronger deployment guarantee with explicit calibration noise or model-set misspecification. Preserve the current clean deterministic cases as compatibility fixtures. Focus the follow-up on whether a bounded query strategy can detect or tolerate a wrong sensor class while retaining useful coverage. Track false claims, abstentions, and query cost jointly. The existing goal-driven conversation supplies the current wake cycle. A separate scheduler has yet to be installed.
