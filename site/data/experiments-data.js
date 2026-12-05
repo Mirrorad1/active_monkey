@@ -18,7 +18,7 @@ window.AM_CHAPTERS = [
   { id:"growth",     act:"VI",  label:"Growth",     question:"Can it notice its worldview is too small?", color:"wall" }
 ];
 
-window.AM_TALLY = { total:288, breakthrough:9, positive:127, wall:69, partial:83, from:4.81, to:4.00 };
+window.AM_TALLY = { total:289, breakthrough:9, positive:127, wall:70, partial:83, from:4.81, to:4.00 };
 
 /* Hero surprise series — logged readings from EXPERIMENTS.md only.
    Exp 1 (held-out English corpus): uniform 4.81 → learned 4.00 bits/char.
@@ -3073,7 +3073,16 @@ window.AM_EXPERIMENTS = [
     result:"NEGATIVE. Expanded and existing agree in every cell. Forced use of the new site vetoes eight formerly invisible tables and raises window errors from 24 to 136.",
     implication:"Measure diagnostic access and the policy that allocates it separately.",
     caveat:"Constructed deterministic states with supplied sensor models.",
-    trace:{ script:"experiments/exp299_calibration_diagnostic_access.py", output:"experiments/outputs/exp299.txt" } }
+    trace:{ script:"experiments/exp299_calibration_diagnostic_access.py", output:"experiments/outputs/exp299.txt" } },
+  { n:300, kind:"wall", chapter:"frontier",
+    title:"A more observable layout misses the held-out error gate",
+    one:"Separate fault banks choose the new site and select the one-read policy's error penalty.",
+    plain:"A new measurement site led to more correct answers and more wrong answers. It made some faults easier to distinguish, but did not meet the goal of fewer errors.",
+    setup:"Five layouts and six read-policy penalties, with disjoint design, tuning and evaluation fault tables.",
+    result:"NEGATIVE. The added site reduces complete-access ambiguity from 40 to 16. At one read, correct answers rise from 4464 to 4522 and wrong answers from 188 to 200.",
+    implication:"The new layout shifts the coverage and error tradeoff on the held-out suite.",
+    caveat:"Deterministic synthetic faults and a supplied guard class.",
+    trace:{ script:"experiments/exp300_calibration_layout_frontier.py", output:"experiments/outputs/exp300.txt" } }
 ];
 
 /* Narrative beats that sit BETWEEN experiments on the timeline. */

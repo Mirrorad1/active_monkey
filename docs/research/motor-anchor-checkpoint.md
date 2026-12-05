@@ -1,6 +1,6 @@
 # Motor anchor research checkpoint
 
-**Phase:** Exp 299 complete. New diagnostic access improves physical distinguishability but fails the one-read decision gate.
+**Phase:** Exp 300 complete. The selected layout improves observability and shifts the coverage/error tradeoff.
 
 **Question:** At a fixed information budget, which motor facts should an agent receive before it interacts with a partially observable world?
 
@@ -96,6 +96,12 @@ None of the diagnostics detects a reserve-only spike. In a post-run trace compar
 
 Position 3 makes 20 previously indistinguishable window faults distinguishable using the full legal trace. Forcing that read catches eight of those faults, while raising total window errors to 136 and raising correct answers to 4788. This separates the value of access from the value of a particular read allocation. The alternative sites give different held-out trace ceilings despite tying on the design score. See the [raw results](../../experiments/outputs/exp299.txt) and [access note](motor-anchor-diagnostic-access.md).
 
+## Layout and policy frontiers
+
+[Exp 300](../../experiments/exp300_calibration_layout_frontier.py) selected layout on 720 design faults, tuned policy error weights on 416 disjoint calibration faults, and scored the reserve bank on 152 window and 40 spike tables. Position 7 reduced complete-access ambiguity from 40 to 16 window tables. The selected one-read policy produced 4522 correct and 200 wrong window answers. The matched existing policy produced 4464 correct and 188 wrong. The generic veto reference produced 2876 correct and 20 wrong. In-class errors were zero. The safety gate failed. See the [raw frontier and outcomes](../../experiments/outputs/exp300.txt) and [decision-cost analysis](motor-anchor-layout-frontier.md).
+
+A repeated run matched apart from timings. The local batch took about 0.38 seconds and used zero model calls. The three stages stayed disjoint by sensor truth table. Design scores use even positions, and the deployment result uses the odd reserve positions.
+
 ## Next block
 
-Before testing another diagnostic ranking, develop a design-only frontier that reports both complete-access ambiguity and budgeted correct/incorrect/abstain tradeoffs for candidate sensing layouts. Compare layout choices selected on one design fault family and calibrated on another, then confirm on untouched deployment tables. Preserve Exp 298 and Exp 299 as negative compatibility fixtures. The existing goal-driven cycle supplies continuation.
+Retire the current fixed-penalty layout selector as a method for lowering held-out error. Test an explicit error-budget selector that first limits errors on a separately frozen tuning bank, then maximizes useful answers within that cap. Preserve a fallback to the generic veto and report exchangeability assumptions and out-of-distribution failure separately. Use the existing frontier scores for development only, with fresh fault tables and reserve trials for another verdict. A useful deliverable is an auditable layout report that states calibration cost and the resulting coverage/error exchange rather than claiming safety from distinguishability alone.

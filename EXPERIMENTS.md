@@ -10739,3 +10739,15 @@ coalescence synthesis over Exp 275–277.
 - Verifier: agree. Detached raw-only reconstruction checked the site choice, paired queries, decoder outcomes, and frozen criteria.
 - Next: Compare proposed measurement layouts by both their complete-access ambiguity and their decision frontier under a fixed read budget, with independent design and evaluation fault families.
 - trace: `experiments/exp299_calibration_diagnostic_access.py`, `experiments/outputs/exp299.txt`, `experiments/outputs/exp299_calibration_diagnostic_access_smoke.json`.
+
+## Exp 300 — a layout frontier improves observability while missing the error gate (NEGATIVE / NEW INSIGHT)
+
+- Plain: A new measurement site led to more correct answers and more wrong answers. It made some faults easier to distinguish, but did not meet the goal of fewer errors.
+- Setup: `experiments/exp300_calibration_layout_frontier.py` evaluates five layouts and six penalty values. Use 720 adjacent-flip design tables, 416 disjoint distance-two tuning tables, and 152 window and 40 spike test tables. Add 96 guarded controls. Design and tuning use even-position outcomes. Deployment uses the odd reserve. All policies take four basis reads and one diagnostic. Frozen at 59ece85. Timed preflight projected under the 30-minute limit, and the local run used zero model calls.
+- Result: Instrument valid. Design selects site 7, and the independent tuning bank selects training penalty 1 for each primary layout. In 7296 window reserve opportunities, existing gives 4464 correct and 188 wrong. Expanded gives 4522 correct and 200 wrong. Generic veto gives 2876 correct and 20 wrong. Complete-access window ambiguity drops from 40 to 16 tables with the new site. Adaptive arms have zero in-class wrong answers or vetoes. Wrong-count reduction misses the 1/10 gate. Replay matches apart from timing.
+- Implication: Finite-suite evidence. Selection finds a different coverage/error operating point, while improvements in complete-access ambiguity do not certify an error reduction at a one-read budget.
+- Honest caveat: Deterministic synthetic faults and a supplied guard class. Design and tuning score different positions from deployment. Four outside test truths satisfy both test-pool definitions and remain scored separately.
+- Verdict: NEGATIVE / NEW INSIGHT for the separation between layout observability, utility and the error gate.
+- Verifier: agree. Detached reconstruction checked bank separation, the design and tuning frontiers, policy choices, and reserve outcomes.
+- Next: Test an explicit error-budget selector with an abstention fallback and a separately frozen tuning and deployment split.
+- trace: `experiments/exp300_calibration_layout_frontier.py`, `experiments/outputs/exp300.txt`, `experiments/outputs/exp300_calibration_layout_frontier_smoke.json`.
