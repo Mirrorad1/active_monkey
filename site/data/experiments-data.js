@@ -18,7 +18,7 @@ window.AM_CHAPTERS = [
   { id:"growth",     act:"VI",  label:"Growth",     question:"Can it notice its worldview is too small?", color:"wall" }
 ];
 
-window.AM_TALLY = { total:289, breakthrough:9, positive:127, wall:70, partial:83, from:4.81, to:4.00 };
+window.AM_TALLY = { total:290, breakthrough:9, positive:127, wall:71, partial:83, from:4.81, to:4.00 };
 
 /* Hero surprise series — logged readings from EXPERIMENTS.md only.
    Exp 1 (held-out English corpus): uniform 4.81 → learned 4.00 bits/char.
@@ -3082,7 +3082,16 @@ window.AM_EXPERIMENTS = [
     result:"NEGATIVE. The added site reduces complete-access ambiguity from 40 to 16. At one read, correct answers rise from 4464 to 4522 and wrong answers from 188 to 200.",
     implication:"The new layout shifts the coverage and error tradeoff on the held-out suite.",
     caveat:"Deterministic synthetic faults and a supplied guard class.",
-    trace:{ script:"experiments/exp300_calibration_layout_frontier.py", output:"experiments/outputs/exp300.txt" } }
+    trace:{ script:"experiments/exp300_calibration_layout_frontier.py", output:"experiments/outputs/exp300.txt" } },
+  { n:301, kind:"wall", chapter:"frontier",
+    title:"The finite-population cap leaves no deployable policy",
+    one:"The available tuning sample cannot certify the required sensor failure rate, even with zero tuning errors.",
+    plain:"We asked whether the tuning evidence was strong enough to deploy a policy under a fixed error cap. It was not. The bound would still allow too many errors on the remaining sensors even if tuning saw zero failures.",
+    setup:"23 frozen policies, 64 new sensor tables, and 16 random splits. Tuning uses 48 sensors and the complement has 16.",
+    result:"NEGATIVE. Every bounded split abstains. At zero tuning errors the holdout upper bound is 4 of 16, versus the 20 percent cap.",
+    implication:"Check the best-case confidence bound before running a risk-controlled comparison.",
+    caveat:"Deterministic synthetic fault tables and a supplied finite population.",
+    trace:{ script:"experiments/exp301_calibration_error_budget.py", output:"experiments/outputs/exp301.txt" } }
 ];
 
 /* Narrative beats that sit BETWEEN experiments on the timeline. */

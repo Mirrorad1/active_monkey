@@ -1,6 +1,6 @@
 # Motor anchor research checkpoint
 
-**Phase:** Exp 300 complete. The selected layout improves observability and shifts the coverage/error tradeoff.
+**Phase:** Exp 301 complete. The exact error cap abstains on every split and exposes a sample-design feasibility check.
 
 **Question:** At a fixed information budget, which motor facts should an agent receive before it interacts with a partially observable world?
 
@@ -102,6 +102,12 @@ Position 3 makes 20 previously indistinguishable window faults distinguishable u
 
 A repeated run matched apart from timings. The local batch took about 0.38 seconds and used zero model calls. The three stages stayed disjoint by sensor truth table. Design scores use even positions, and the deployment result uses the odd reserve positions.
 
+## Explicit finite-population error cap
+
+[Exp 301](../../experiments/exp301_calibration_error_budget.py) applied an exact one-sided error bound to 23 frozen policies on 16 randomized splits of 64 fresh sensor tables. All bounded splits abstain. Naive selection and the generic reference each breach the 20% cap in two splits. On a separate 28-table fault family, each breaches it in every repetition. A failure is a sensor table with any wrong answer across the fixed tasks and reserve worlds. The outside result is descriptive. See the [raw outcomes](../../experiments/outputs/exp301.txt) and [risk-bound note](motor-anchor-error-budget.md).
+
+The post-run feasibility check explains why this split cannot qualify: with 48 tuning tables and 16 held out, even zero tuning failures leaves an upper allowance of four held-out failures, or 25%. Actual tuning errors raise the bound further. The replicate run matches apart from timings. The batch took about 0.07 seconds locally with zero model calls.
+
 ## Next block
 
-Retire the current fixed-penalty layout selector as a method for lowering held-out error. Test an explicit error-budget selector that first limits errors on a separately frozen tuning bank, then maximizes useful answers within that cap. Preserve a fallback to the generic veto and report exchangeability assumptions and out-of-distribution failure separately. Use the existing frontier scores for development only, with fresh fault tables and reserve trials for another verdict. A useful deliverable is an auditable layout report that states calibration cost and the resulting coverage/error exchange rather than claiming safety from distinguishability alone.
+Use the zero-error feasibility check before spending on a new risk study. Choose the candidate library and evidence budget on separate development families, and require an adequate bound at a plausible tuning error count before opening confirmation. Compare the power gained by preselecting a small policy library with the loss of coverage options. Keep uniform without-replacement splits distinct from the outside-family stress test. Retain the exact bound helper and all-abstain trace as compatibility checks.

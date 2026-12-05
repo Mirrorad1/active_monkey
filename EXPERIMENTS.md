@@ -10751,3 +10751,15 @@ coalescence synthesis over Exp 275–277.
 - Verifier: agree. Detached reconstruction checked bank separation, the design and tuning frontiers, policy choices, and reserve outcomes.
 - Next: Test an explicit error-budget selector with an abstention fallback and a separately frozen tuning and deployment split.
 - trace: `experiments/exp300_calibration_layout_frontier.py`, `experiments/outputs/exp300.txt`, `experiments/outputs/exp300_calibration_layout_frontier_smoke.json`.
+
+## Exp 301 — the explicit error budget abstains on every split (NEGATIVE / NEW INSIGHT)
+
+- Plain: We asked whether the tuning evidence was strong enough to deploy a policy under a fixed error cap. It was not. The bound would still allow too many errors on the remaining sensors even if tuning saw zero failures.
+- Setup: `experiments/exp301_calibration_error_budget.py` freezes 23 distinct Exp 300 policies and uses 64 fresh window-fault tables and 28 outside-family double spikes. A sensor fails if any of its task/reserve answers is wrong. Sixteen seeded uniform splits tune on 48 and hold out 16. Use exact hypergeometric inversion and a familywise tail adjustment. Compare tuning-rate selection and the generic veto. Frozen at 9a902a0. Timed preflight projected under the 30-minute limit. Local run used zero model calls.
+- Result: Instrument valid. Bounded selects the abstention fallback in all 16 splits, producing zero correct and zero wrong answers. Naive and generic breach the cap in two splits each, and both breach it on the outside family for every repeated choice. The best observed remaining upper count is six. The post-run zero-error upper is four of 16, above the 1/5 cap. Replay matches apart from timings.
+- Implication: Finite-population evidence. Familywise control and limited labels can make nontrivial selection impossible before considering model quality. Preflight feasibility on the frozen library and likely errors before launching confirmation.
+- Honest caveat: Deterministic synthetic fault tables and a supplied finite population. The risk unit is any error per sensor, the splits overlap, and the bound does not transfer to the separate fault family.
+- Verdict: NEGATIVE / NEW INSIGHT. The cap condition holds via abstention. The nonfallback and correct-answer gates fail.
+- Verifier: agree. Detached reconstruction recomputed the sensor failures, partitions, policy bounds, selection, and held-out scores.
+- Next: Preflight candidate multiplicity, sample size, and a plausible tuning error count before attempting a fresh capped selection.
+- trace: `experiments/exp301_calibration_error_budget.py`, `experiments/outputs/exp301.txt`, `experiments/outputs/exp301_calibration_error_budget_smoke.json`.
