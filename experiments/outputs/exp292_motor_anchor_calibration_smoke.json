@@ -1,0 +1,177 @@
+{
+  "anchor_counts": {
+    "1": [
+      4,
+      4
+    ],
+    "2": [
+      4,
+      4
+    ],
+    "4": [
+      4,
+      4
+    ]
+  },
+  "arm_columns": [
+    "certified_mask",
+    "wrong_reserve_mask",
+    "wrong_shifted_reserve_mask"
+  ],
+  "arms": [
+    "flex",
+    "fixed_1",
+    "fixed_2",
+    "fixed_4",
+    "no_data",
+    "plug_in"
+  ],
+  "cells": [
+    {
+      "arms": {
+        "fixed_1": [
+          25,
+          0,
+          24
+        ],
+        "fixed_2": [
+          42,
+          0,
+          40
+        ],
+        "fixed_4": [
+          8,
+          0,
+          0
+        ],
+        "flex": [
+          59,
+          0,
+          56
+        ],
+        "no_data": [
+          11,
+          0,
+          0
+        ],
+        "plug_in": [
+          511,
+          0,
+          248
+        ]
+      },
+      "mode": "open",
+      "panel": 0,
+      "reserve_mask": 233,
+      "truth": [
+        4,
+        2
+      ],
+      "version_mask": "0x4400000000"
+    },
+    {
+      "arms": {
+        "fixed_1": [
+          1,
+          0,
+          0
+        ],
+        "fixed_2": [
+          2,
+          0,
+          0
+        ],
+        "fixed_4": [
+          8,
+          0,
+          0
+        ],
+        "flex": [
+          11,
+          0,
+          0
+        ],
+        "no_data": [
+          11,
+          0,
+          0
+        ],
+        "plug_in": [
+          95,
+          4,
+          4
+        ]
+      },
+      "mode": "locked",
+      "panel": 2,
+      "reserve_mask": 233,
+      "truth": [
+        3,
+        5
+      ],
+      "version_mask": "0xa000a000"
+    }
+  ],
+  "cpu_seconds": 0.020296,
+  "panels": [
+    [
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    [
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        2,
+        4
+      ]
+    ],
+    [
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        4
+      ]
+    ]
+  ],
+  "scope": "timing sample of frozen cells",
+  "source_sha256": {
+    "exp291_motor_anchor_coverage.py": "5236f1336915936d107d1803bb194f5619e4fe8c7fa7a5ad35951e98fb950bd8",
+    "exp292_motor_anchor_calibration.py": "b4304cd9da82620b6e5e398322004a6d08e9f20848c6ea134e55a13bdbd419e2"
+  },
+  "targets": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "wall_seconds": 0.0204688748344779,
+  "worlds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ]
+}

@@ -1,0 +1,383 @@
+{
+  "cases": {
+    "equivalent": {
+      "pair_audit": {
+        "distinguishing_sequence": null,
+        "reachable_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "rows": [
+        {
+          "budget": 0,
+          "full_anchor_regret": "0",
+          "full_anchor_value": "1",
+          "oracle_value": "1",
+          "zero_anchor_regret": "1/2",
+          "zero_anchor_value": "1/2"
+        },
+        {
+          "budget": 1,
+          "full_anchor_regret": "0",
+          "full_anchor_value": "1",
+          "oracle_value": "1",
+          "zero_anchor_regret": "1/2",
+          "zero_anchor_value": "1/2"
+        },
+        {
+          "budget": 2,
+          "full_anchor_regret": "0",
+          "full_anchor_value": "1",
+          "oracle_value": "1",
+          "zero_anchor_regret": "1/2",
+          "zero_anchor_value": "1/2"
+        },
+        {
+          "budget": 3,
+          "full_anchor_regret": "0",
+          "full_anchor_value": "1",
+          "oracle_value": "1",
+          "zero_anchor_regret": "1/2",
+          "zero_anchor_value": "1/2"
+        }
+      ],
+      "worlds": [
+        {
+          "moves": [
+            [
+              1,
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              3,
+              3,
+              3,
+              3
+            ]
+          ],
+          "observations": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "start": 0
+        },
+        {
+          "moves": [
+            [
+              0,
+              0,
+              3,
+              2
+            ],
+            [
+              1,
+              1,
+              3,
+              2
+            ],
+            [
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              3,
+              3,
+              3,
+              3
+            ]
+          ],
+          "observations": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "start": 0
+        }
+      ]
+    },
+    "learnable": {
+      "pair_audit": {
+        "distinguishing_sequence": [
+          "scan"
+        ],
+        "reachable_pairs": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "rows": [
+        {
+          "budget": 0,
+          "full_anchor_regret": "0",
+          "full_anchor_value": "1",
+          "oracle_value": "1",
+          "zero_anchor_regret": "1/2",
+          "zero_anchor_value": "1/2"
+        },
+        {
+          "budget": 1,
+          "full_anchor_regret": "0",
+          "full_anchor_value": "1",
+          "oracle_value": "1",
+          "zero_anchor_regret": "0",
+          "zero_anchor_value": "1"
+        },
+        {
+          "budget": 2,
+          "full_anchor_regret": "0",
+          "full_anchor_value": "1",
+          "oracle_value": "1",
+          "zero_anchor_regret": "0",
+          "zero_anchor_value": "1"
+        },
+        {
+          "budget": 3,
+          "full_anchor_regret": "0",
+          "full_anchor_value": "1",
+          "oracle_value": "1",
+          "zero_anchor_regret": "0",
+          "zero_anchor_value": "1"
+        }
+      ],
+      "worlds": [
+        {
+          "moves": [
+            [
+              1,
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              3,
+              3,
+              3,
+              3
+            ]
+          ],
+          "observations": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "start": 0
+        },
+        {
+          "moves": [
+            [
+              0,
+              0,
+              3,
+              2
+            ],
+            [
+              1,
+              1,
+              3,
+              2
+            ],
+            [
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              3,
+              3,
+              3,
+              3
+            ]
+          ],
+          "observations": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "start": 0
+        }
+      ]
+    },
+    "same_decision": {
+      "pair_audit": {
+        "distinguishing_sequence": [
+          "scan"
+        ],
+        "reachable_pairs": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "rows": [
+        {
+          "budget": 0,
+          "full_anchor_regret": "0",
+          "full_anchor_value": "1",
+          "oracle_value": "1",
+          "zero_anchor_regret": "0",
+          "zero_anchor_value": "1"
+        },
+        {
+          "budget": 1,
+          "full_anchor_regret": "0",
+          "full_anchor_value": "1",
+          "oracle_value": "1",
+          "zero_anchor_regret": "0",
+          "zero_anchor_value": "1"
+        },
+        {
+          "budget": 2,
+          "full_anchor_regret": "0",
+          "full_anchor_value": "1",
+          "oracle_value": "1",
+          "zero_anchor_regret": "0",
+          "zero_anchor_value": "1"
+        },
+        {
+          "budget": 3,
+          "full_anchor_regret": "0",
+          "full_anchor_value": "1",
+          "oracle_value": "1",
+          "zero_anchor_regret": "0",
+          "zero_anchor_value": "1"
+        }
+      ],
+      "worlds": [
+        {
+          "moves": [
+            [
+              1,
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              3,
+              3,
+              3,
+              3
+            ]
+          ],
+          "observations": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "start": 0
+        },
+        {
+          "moves": [
+            [
+              0,
+              0,
+              2,
+              3
+            ],
+            [
+              1,
+              1,
+              2,
+              3
+            ],
+            [
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              3,
+              3,
+              3,
+              3
+            ]
+          ],
+          "observations": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "start": 0
+        }
+      ]
+    }
+  },
+  "protocol": {
+    "goal_state": 2,
+    "prior": "uniform",
+    "probe_actions": [
+      "scan",
+      "wait"
+    ],
+    "start_observed": false,
+    "terminal_actions": [
+      "left",
+      "right"
+    ],
+    "terminal_scoring": "offline"
+  },
+  "runner_sha256": "16a763aa0c67cd2d05cc4f5d6d8808abddcede308503ea7cc97756ec1ab8df30",
+  "scope": "excluded deterministic feasibility fixture",
+  "timing": {
+    "cpu_seconds": 0.0004799999999999943,
+    "wall_seconds": 0.00048012472689151764
+  }
+}

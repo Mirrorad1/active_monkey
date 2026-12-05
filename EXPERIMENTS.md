@@ -10619,3 +10619,244 @@ coalescence synthesis over Exp 275–277.
 - Verifier: independent BLINDED verifier (given only the predeclared docstring + `experiments/outputs/exp278.txt`, instructed to ignore `SCRIPT_CLAIM` and the JSON verdict) — AGREE, POSITIVE / POSABLE. Recomputed worst margins: baseline ceiling +0.025357, oracle advantage +0.1025, oracle net +0.15, static control +0.05; explicitly retained the non-emergence caveat.
 - Next: Exp 279 — Rung 2, the actual emergence test. Provide only a costed finite emit/receive channel; initialize sender state→token and receiver token→site mappings without meaning; let selection and/or within-life reinforcement shape them. PASS requires coordination above no-signal, nonzero token↔private-state information, and loss of benefit under receiver-side token relabeling. First preflight the search/credit mechanism so a gifted mapping remains useful without leaking its identities into initialization.
 - trace: `experiments/exp278_emergent_comm_posability.py` -> `experiments/outputs/exp278.txt`; helper `active_loop/benchmarks/emergent_comm_posability.py`; focused guards `tests/test_emergent_comm_posability.py`; controller applied the full gate + blind verifier AGREE.
+
+## Exp 290 — the decision-weighted motor anchor misses its transfer gate (NEGATIVE / NEW INSIGHT)
+
+- Plain: We tested a rule for choosing one fact to give an agent before it starts exploring. The rule beat the selector that focused on predicting observations, but always choosing the same fact did better.
+- Setup: `experiments/exp290_motor_anchor_transfer.py` enumerates 72 cells across four observation structures, three balanced priors, three task mixtures, and budgets of one or two probes. The provided rule multiplies a fact's average Boolean influence by its residual uncertainty after fixed probe sequences. Controllers perform exact finite inference and planning. The motor facts, simulated worlds, tasks, and rule are provided. Predeclared in bb1dfd4. An excluded timed smoke projected under one second for the full suite. The run used a 30-minute hard ceiling and zero model calls.
+- Result: Instrument valid. Candidate mean success 2297/2304. Exact margins versus task-only 17/768, residual-only -7/2304, predictive 133/2304, fixed scan 133/2304, fixed wait -7/2304, and random 7/256. Only two comparator margins reach the required 1/32, although the candidate beats predictive in three structures. At two probes every arm, including no-anchor, reaches 1. Same-config replay matches every result apart from timing.
+- Implication: Finite-suite evidence only. The candidate sacrifices useful information twice in delayed-probe cells when it prioritizes the more common task. Fixed wait and residual-only both attain oracle success throughout this suite.
+- Honest caveat: Constructed deterministic worlds, exact planning, and no lived creature. A fixed wait anchor benefits from the observation structures used here. The explanation from the two loss cells is descriptive.
+- Verdict: NEGATIVE / NEW INSIGHT about this finite benchmark and its strong fixed baseline.
+- Verifier: agree. Detached raw-only recomputation checked all 72 cells, instrument gates, six exact margins, and the structure gate.
+- Next: Retire this product rule. Study when a fixed anchor is sufficient for an entire family, using families with opposing motor roles and a probe limit that preserves decision-relevant uncertainty.
+- trace: `experiments/exp290_motor_anchor_transfer.py`, `experiments/outputs/exp290.txt`, `experiments/outputs/exp290_motor_anchor_smoke.json`.
+
+## Exp 291 — legal probe policies certify when one motor anchor covers multiple tasks (POSITIVE-SINGLE / NEW INSIGHT)
+
+- Plain: We checked when one fact about an agent's actions is enough for several tasks. In many worlds each task was solvable with a single fact, but different tasks needed different facts.
+- Setup: `experiments/exp291_motor_anchor_coverage.py` enumerates 144 cells from 36 parity-probe pairs, two budgets, and two probe-availability rules. Eight equally likely worlds have three binary motor facts. Compare zero anchor and the three one-bit anchors across nine tasks. Compare reachable policy certificates with the existing exact planner and parity spans. A locked first probe blocks the other signal. Models, facts, transitions, and tasks are provided. Frozen at d891623. A timed preflight projected under one second for enumeration. Local execution had a 30-minute hard ceiling and used zero model calls.
+- Result: Instrument valid. Exact planning and certificates agree on 5184 task-arm cases. Parity spans agree on 4032 cases. At locked budget two the minimum coordinate menu has one, two, or three facts in 9, 24, and 3 families respectively. When both probes remain available those counts are 21, 12, and 3. Jointly pooling both signals yields 165 false claims of sufficiency under the lock and zero with both probes legally available. Rerun matches apart from timings.
+- Implication: Finite-suite evidence plus a constructive certificate for deterministic binary tasks with known world support. A fact can cover all decisions without identifying every state. Several task-specific one-fact proofs can require distinct facts.
+- Honest caveat: Known finite deterministic models and supplied motor facts. This tests coverage rather than discovery of latent structure. The probe locks and task suite are constructed, and the certificate uses standard decision-tree and linear-algebra reasoning.
+- Verdict: POSITIVE-SINGLE / NEW INSIGHT for the benchmark and the separation of jointly available versus separately available observations.
+- Verifier: agree. Detached recomputation checked all cells, planner/certificate and parity agreement, menu sizes, and pooled false positives from the raw results.
+- Next: Test coverage certificates built from incomplete world support, with a predeclared penalty for false claims of sufficiency on withheld worlds.
+- trace: `experiments/exp291_motor_anchor_coverage.py`, `experiments/outputs/exp291.txt`, `experiments/outputs/exp291_motor_anchor_coverage_smoke.json`.
+
+## Exp 292 — partial calibration adds motor-anchor coverage inside the supplied sensor class (POSITIVE-SINGLE / NEW INSIGHT)
+
+- Plain: An agent can sometimes guarantee the right decision after calibrating only part of its sensors. When a sensor changed in a way the agent's model could not represent, some of those guarantees failed.
+- Setup: `experiments/exp292_motor_anchor_calibration.py` crosses 64 ordered parity-probe models, three panels, and two probe modes for 384 cells. Nine Boolean tasks give 3456 task-cells. The panels expose labelled states 1, 2, and 4, with 5, 5, and 4 observations across the probes. The same five reserve worlds are held out across all panels. World 2 is excluded from deployment even in the third panel, which does not calibrate it. Compare a task-informed choice of one anchor and a common policy over compatible models with three fixed robust anchors, no calibration, and a single consistent model. Supplied model class, motor facts, and task functions. The criterion is frozen in 0d54922. A timed smoke projected under the 30-minute ceiling, and the completed CPU-only batch used zero model calls.
+- Result: Instrument valid. Flexible certificates cover 1664 task-cells with zero primary false claims, versus 1152 for no data and 768 for each fixed anchor. Gains are 4/27 over no data and 7/27 over the strongest fixed anchor. Plug-in claims 2408 and has 605 primary false claims. The predeclared descriptive sensor flip makes 336 flexible claims fail. Each of the first two panels averages five claims per model/mode, ranging from three to seven. The third always provides three. Exact replay agrees apart from timing.
+- Implication: Finite-suite evidence. The same policy can cover tasks across multiple surviving models. The out-of-class failure shows why coverage and guarantee failures must travel together. The no-data arm makes fewer claims and survives this specific shift.
+- Honest caveat: The learner receives the parity model class and labelled calibration states. Panels differ in observation count as well as allocation. The result covers one specified out-of-class intervention.
+- Verdict: POSITIVE-SINGLE / NEW INSIGHT for conditional coverage and the observed model-shift failure on this benchmark.
+- Verifier: agree. Detached raw-only recomputation checked all cells, compatible model sets, the shared reserve bank, coverage margins, and false claim masks. The verifier initially interpreted reserve masks as per-panel complements. The frozen shared bank resolved that input ambiguity without changing the run or criteria.
+- Next: Test calibration allocation at equal observation budgets and evaluate explicit model-shift protection.
+- trace: `experiments/exp292_motor_anchor_calibration.py`, `experiments/outputs/exp292.txt`, `experiments/outputs/exp292_motor_anchor_calibration_smoke.json`.
+
+## Exp 293 — concentrated calibration helps at equal cost before sensor cross-talk (MIXED / NEW INSIGHT)
+
+- Plain: Spending the same four observations on one probe improved the number of tasks the agent could guarantee in the simple sensor model. Accounting for cross-talk kept the guarantees valid and removed the extra coverage.
+- Setup: `experiments/exp293_motor_anchor_allocation.py` uses 1536 matched cells and 13824 task-cells. Concentrated and split arms observe the same four labelled states as a multiset. Evaluate both probe roles, locked/open modes, and 64 ordered parity truths. The guard admits independent two-fact cross-talk on each sensor. The six deployment shifts change one channel at a time and preserve the calibration labels. Supplied models, tasks, facts, and reserve bank. Criteria frozen at f2aeb09. Timed smoke projected under the 30-minute hard ceiling. CPU-only run used zero model calls.
+- Result: Instrument valid. Nominal concentration certifies 7680 tasks, split 4608, both with zero in-class errors. Gain is 2/9 against a 1/9 gate. Under the six shifts, concentration has 4032 false claims across the union of shifted worlds and split has zero. Guarded concentration and guarded split each certify 4608 tasks with zero shifted failures. Guarded concentration ties no data at 4608 and misses its 1/18 retained-coverage gate. Same-config replay matches apart from timing.
+- Implication: Finite-suite evidence for the equal-budget allocation effect and its robustness cost. The post-run proof explains the guard's ceiling. Basis-only labels leave an observationally unconstrained composite world in every anchor branch. A common policy then cannot guarantee more than the anchor alone supplies for this task bank.
+- Honest caveat: Constructed deterministic binary worlds with provided model classes. The cross-talk class is specified in advance and the shift union measures worst-case failures across six interventions, with no claim about their frequency.
+- Verdict: MIXED / NEW INSIGHT. Primary allocation passes. Protection fails its retained-coverage conjunct despite eliminating false claims under the tested shifts.
+- Verifier: agree. Detached recomputation checked the paired schedules, global reserve bank, fitted versions, exact coverage margins, and shifted failure masks.
+- Next: Test joint-input calibration as a way to rule out the indistinguishable worlds at equal cost, with fresh deployment states.
+- trace: `experiments/exp293_motor_anchor_allocation.py`, `experiments/outputs/exp293.txt`, `experiments/outputs/exp293_motor_anchor_allocation_smoke.json`.
+
+## Exp 294 — identifying the cross-talk term adds no decision coverage over detection (NEGATIVE / NEW INSIGHT)
+
+- Plain: The joint-input panel worked out exactly which inputs interfered. A simpler check for whether interference existed gave the agent the same set of guaranteed decisions.
+- Setup: `experiments/exp294_motor_anchor_joint_calibration.py` crosses 112 sensor functions with 12 matched schedules for 1344 paired cells and 22848 task-cells. Each primary panel has four basis reads plus three extra observations. Compare repeated basis, dense detection with two triples, separating triples, and the known-sensor reference, with a six-observation diagnostic. Use one known motor fact, one probe, 17 tasks and seven common reserve worlds. The supplied models, world facts, and task functions are fixed. Predeclared at e381345. Timed smoke projected under the 30-minute ceiling, and the full run used zero model calls.
+- Result: Instrument valid. Basis and the two-joint diagnostic each certify 5376. Detection, separation, and exact each certify 6036, with identical task masks. No reserve failures. Every separating version is a singleton, while detection remains ambiguous in 768 cells. Separation gains 55/1904 over basis and zero over detection, both below 1/17. No nonsingleton two-joint cell adds coverage over basis. Rerun matches apart from timings.
+- Implication: Finite-suite evidence. Exact identification can be unnecessary for decision coverage. The post-run proof and exhaustive check show why four basis reads plus one all-input read suffice for this task bank, although identifying every sensor in the class takes seven binary reads in the worst case.
+- Honest caveat: The instrument supplies a noiseless parity-plus-one-interaction sensor class. The conclusions depend on one anchor, one probe, and the selected tasks. The cheaper five-read certificate is a post-run result.
+- Verdict: NEGATIVE / NEW INSIGHT. Separation meets the identification and validity checks and misses both decision coverage margins.
+- Verifier: agree. Detached raw-only recomputation checked fitted model sets, reserve disjointness, coverage conditions and all frozen verdict gates.
+- Next: Introduce tasks whose correct decision depends on which pair interacts, and compare identification, detection and targeted calibration at their measured costs.
+- trace: `experiments/exp294_motor_anchor_joint_calibration.py`, `experiments/outputs/exp294.txt`, `experiments/outputs/exp294_motor_anchor_joint_calibration_smoke.json`.
+
+## Exp 295 — task-directed calibration saves reads on interaction-sensitive decisions (POSITIVE-SINGLE / NEW INSIGHT)
+
+- Plain: When the task depends on which inputs interfere, a simple interference detector misses decisions the agent could otherwise guarantee. Choosing calibration inputs for the task reaches the same coverage as full identification with fewer reads on average.
+- Setup: `experiments/exp295_motor_anchor_task_calibration.py` crosses 112 supplied sensor functions with 17 original and 18 interaction-sensitive tasks for 3920 cells. Calibration and the common seven-world reserve are disjoint. Compare detection, seven-read identification, an exact known-sensor reference, and two adaptive query rules with the same stopping condition and three-read cap beyond basis. Task-directed dynamic programming optimizes certification count, then total reads under a uniform version-space prior. Frozen at 56375af. A timed preflight projected under the 30-minute ceiling, and local execution used zero model calls.
+- Result: Instrument valid. Exact supports 156 pair cases. Detection supports 18 and full, information, and targeted support 156 each. The full-minus-detection fraction is 23/26 of exact-feasible pair cases, above the 1/10 gate. Targeted and exact coverage match in every cell, and all reserve false flags are zero. Information takes 1069 reads and targeted 970 on feasible pair cases, for 33/52 saved per case against the 1/10 gate. The original cohort retains 503 exact-feasible cases, all covered by detection. Replay matches apart from timings.
+- Implication: Finite-suite evidence. When tasks distinguish interactions, calibration for the decision can avoid some reads used by information-gain selection at the same coverage. This is a benchmark instance of established decision-directed design.
+- Honest caveat: Supplied noiseless finite sensor class and supplied tasks. Only 156 of 2016 pair cases are exact-feasible. The savings are conditional on that cohort, and some individual cases use extra reads.
+- Verdict: POSITIVE-SINGLE / NEW INSIGHT for the task-bank boundary and adaptive cost comparison.
+- Verifier: agree. Detached recomputation checked the full Cartesian suite, decisions, traces, exact feasibility and cost gates.
+- Next: Package the finite calibrator behind a documented command and verify it on a second model family with a frozen holdout.
+- trace: `experiments/exp295_motor_anchor_task_calibration.py`, `experiments/outputs/exp295.txt`, `experiments/outputs/exp295_motor_anchor_task_calibration_smoke.json`.
+
+## Exp 296 — decision-directed calibration transfers to a position switch (POSITIVE-SINGLE / NEW INSIGHT)
+
+- Plain: The reusable calibrator carried over to a position switch with uncertain triggering and possible missed readings. It guaranteed three more cases than the information-guided strategy using slightly fewer calibration readings overall.
+- Setup: `experiments/exp296_calibration_limit_switch.py` uses the public calibrator over 18 deterministic threshold-and-dropout sensors and 11 tasks. Both adaptive methods observe state 0 and may then take two even-position readings. Fixed, no-adaptive, and all-legal references share the task, anchor, and model sets. Five odd positions are reserved for deployment. The provided anchors and decision functions are binary. Frozen at f6cf3dd. A timed preflight projected below the 30-minute hard ceiling. The local run used zero model calls.
+- Result: Instrument valid. Across 198 pairs, targeted certifies 71 with 366 reads, information 68 with 371, fixed 69 with 594, no-adaptive 54 with 198, and all-legal 71 with 990. Every in-class reserve error count is zero. The coverage advantage of three meets the frozen threshold exactly. The descriptive forced-high shift breaks 17 targeted certificates and 14 information certificates. Replay matches apart from timings.
+- Implication: Finite-suite evidence that the same tool can transfer beyond parity sensors. A certificate is conditional on the supplied sensor family. With the forced-high error confined to a reserve state, legal calibration cannot identify the shift in this design.
+- Honest caveat: Constructed deterministic limit-switch tables and a supplied finite model class. The targeted advantage is small and exactly at the gate. The out-of-class audit represents one specified failure mode.
+- Verdict: POSITIVE-SINGLE / NEW INSIGHT for the bounded transfer comparison.
+- Verifier: agree. Detached output-only replay checked the model family, held-out worlds, query and decoder decisions, and frozen verdict conditions.
+- Next: Preserve both finite families and evaluate a deliberately noisy or misspecified setting with the same coverage, safety, and cost measurements.
+- trace: `experiments/exp296_calibration_limit_switch.py`, `experiments/outputs/exp296.txt`, `experiments/outputs/exp296_calibration_limit_switch_smoke.json`.
+
+## Exp 297 — selective decisions recover coverage inside a bounded sensor-fault envelope (POSITIVE-SINGLE / NEW INSIGHT)
+
+- Plain: When a sensor fault makes an answer ambiguous, the agent can abstain on that observation and still answer other observations. This preserved more useful answers than abstaining on the entire task.
+- Setup: `experiments/exp297_calibration_selective_guard.py` uses 18 supplied limit-switch sensors, 11 tasks, four fault scenarios, and five reserve positions for 3960 opportunities. Guarded versions include the clean, early-high, late-low, and combined fault tables, deduplicated to 68 models. Fixed arms share the 0, 4, 6 transcript. Adaptive selective optimizes safe answered worlds first, then reads, with the option to stop. Certify across all ten worlds. Frozen at 4ab9b10. Timed preflight projected under the 30-minute ceiling. The local batch used zero model calls.
+- Result: Instrument valid. Guarded full, fixed selective, and adaptive selective answer 1080, 2346, and 2392 opportunities with zero in-envelope errors. Fixed selective gains 1266 answers, beyond the 1/10 gate. Nominal full has 58 errors. Adaptive saves 150 reads over 198 cells with 46 more answers than fixed. The out-of-envelope audit yields 12 errors among 250 adaptive answers and two among 231 fixed answers. Replay matches apart from timings.
+- Implication: Finite-suite evidence that a branch-level abstention rule and a cost-aware query policy recover useful coverage under the supplied fault envelope. The fault envelope is explicit because reserve-only changes can pass every legal calibration check.
+- Honest caveat: Supplied deterministic sensor tables and a specified fault envelope. Errors outside that envelope remain possible. The outside audit represents one prescribed change.
+- Verdict: POSITIVE-SINGLE / NEW INSIGHT for the selective deployment and bounded calibration comparison.
+- Verifier: agree. Detached replay checked the guarded model sets, calibration choices, partial decoders, and reserve masks against the frozen gates.
+- Next: Expose partial decoders through the reusable command with opt-in scope and replay these traces through that interface.
+- trace: `experiments/exp297_calibration_selective_guard.py`, `experiments/outputs/exp297.txt`, `experiments/outputs/exp297_calibration_selective_guard_smoke.json`.
+
+## Exp 298 — task weighting ties generic one-read fault detection (NEGATIVE / NEW INSIGHT)
+
+- Plain: A diagnostic check caught some sensor faults. Choosing that check for the current task made the same choices as a general fault detector, and faults confined to unmeasured positions remained invisible.
+- Setup: `experiments/exp298_calibration_fault_diagnostics.py` uses 72 guarded, 84 hidden window-fault, and 72 hidden odd-only sensor tables crossed with 11 tasks for 2508 cells. The design bank is disjoint from each outside evaluation pool. Four guarded arms share the same initial readings and each uses one extra query. Compare fixed, model-balanced, generic veto counts, and task-weighted veto counts. All supplied model tables, anchors, and tasks use disjoint even calibration and odd reserve states. Design frozen at 52c4f03. Timed preflight projected under the 30-minute cap. Local run used zero model calls.
+- Result: Instrument valid. Generic and task-weighted agree in every cell. Both veto 132 window-fault cases and produce 204 wrong and 2912 correct answers across 5544 opportunities. The no-extra guarded arm produces 312 wrong and 3456 correct answers. The matched-cost task improvement is zero, below the 1/10 gate. Guarded controls have zero in-class errors or vetoes. Spike faults elicit zero vetoes. Replay matches apart from timings.
+- Implication: Finite-suite evidence. A diagnostic veto trades some useful answers for fewer wrong answers. The post-run full-trace check finds shared legal readings for 36 of 84 windows and all 72 spikes, which are indistinguishable from guarded models under this measurement access.
+- Honest caveat: Constructed deterministic fault pools and a supplied model class. The unobservable cases are conditional on the legal calibration positions. The window and spike pools overlap at 12 sensor tables and are scored separately.
+- Verdict: NEGATIVE / NEW INSIGHT for the matched-cost rule and the distinction between physical ambiguity and a missed diagnostic.
+- Verifier: agree. Detached reconstruction checked the design and outside pools, query choices, reserve masks, and frozen gates.
+- Next: Give the diagnostic access to a new position while holding read cost fixed and keeping the deployment bank disjoint.
+- trace: `experiments/exp298_calibration_fault_diagnostics.py`, `experiments/outputs/exp298.txt`, `experiments/outputs/exp298_calibration_fault_diagnostics_smoke.json`.
+
+## Exp 299 — one new diagnostic site expands observability but fails the decision gate (NEGATIVE / NEW INSIGHT)
+
+- Plain: A new place to take a sensor reading could reveal faults that were invisible before. The controller never chose that reading at the one-read budget. Forcing it caught some of those faults and increased the total number of wrong answers.
+- Setup: `experiments/exp299_calibration_diagnostic_access.py` tests 96 guarded, 184 hidden window, and 56 hidden reserve-spike sensor tables across 12 tasks for 4032 cells. The same reserve positions apply to every arm. Design selects one prospective site; existing and expanded arms use the same one-read selector. A forced-site arm and a no-extra arm diagnose the allocation tradeoff. All tasks, anchors, and finite worlds are supplied. Frozen at 91ef082. Timed preflight projected under the 30-minute cap. Local execution used zero model calls.
+- Result: Instrument valid. All site design scores tie at 208 and the frozen tie break selects position 3. Expanded and existing choose the same query in every cell and both yield 624 window vetoes, 3796 correct and 24 wrong reserve answers. The gain is zero against the 1/10 gate. Controls have zero errors and vetoes. Expanded vetoes zero previously indistinguishable window tables. Forced position 3 vetoes eight formerly invisible tables, with 4788 correct and 136 wrong answers in aggregate. All spike vetoes are zero. Replay matches apart from timings.
+- Implication: Finite-suite evidence. Under complete legal access, the selected site makes 20 previously indistinguishable window tables distinguishable. That added information does not guarantee the budgeted selector uses it, and forcing it changes the tradeoff between correct and incorrect answers.
+- Honest caveat: Constructed deterministic states with supplied sensor models. Window and spike pools overlap at eight tables and are scored separately. Full-trace counts and cross-site sensitivity are descriptive.
+- Verdict: NEGATIVE / NEW INSIGHT on budgeted access, allocation, and the coverage/error tradeoff.
+- Verifier: agree. Detached raw-only reconstruction checked the site choice, paired queries, decoder outcomes, and frozen criteria.
+- Next: Compare proposed measurement layouts by both their complete-access ambiguity and their decision frontier under a fixed read budget, with independent design and evaluation fault families.
+- trace: `experiments/exp299_calibration_diagnostic_access.py`, `experiments/outputs/exp299.txt`, `experiments/outputs/exp299_calibration_diagnostic_access_smoke.json`.
+
+## Exp 300 — a layout frontier improves observability while missing the error gate (NEGATIVE / NEW INSIGHT)
+
+- Plain: A new measurement site led to more correct answers and more wrong answers. It made some faults easier to distinguish, but did not meet the goal of fewer errors.
+- Setup: `experiments/exp300_calibration_layout_frontier.py` evaluates five layouts and six penalty values. Use 720 adjacent-flip design tables, 416 disjoint distance-two tuning tables, and 152 window and 40 spike test tables. Add 96 guarded controls. Design and tuning use even-position outcomes. Deployment uses the odd reserve. All policies take four basis reads and one diagnostic. Frozen at 59ece85. Timed preflight projected under the 30-minute limit, and the local run used zero model calls.
+- Result: Instrument valid. Design selects site 7, and the independent tuning bank selects training penalty 1 for each primary layout. In 7296 window reserve opportunities, existing gives 4464 correct and 188 wrong. Expanded gives 4522 correct and 200 wrong. Generic veto gives 2876 correct and 20 wrong. Complete-access window ambiguity drops from 40 to 16 tables with the new site. Adaptive arms have zero in-class wrong answers or vetoes. Wrong-count reduction misses the 1/10 gate. Replay matches apart from timing.
+- Implication: Finite-suite evidence. Selection finds a different coverage/error operating point, while improvements in complete-access ambiguity do not certify an error reduction at a one-read budget.
+- Honest caveat: Deterministic synthetic faults and a supplied guard class. Design and tuning score different positions from deployment. Four outside test truths satisfy both test-pool definitions and remain scored separately.
+- Verdict: NEGATIVE / NEW INSIGHT for the separation between layout observability, utility and the error gate.
+- Verifier: agree. Detached reconstruction checked bank separation, the design and tuning frontiers, policy choices, and reserve outcomes.
+- Next: Test an explicit error-budget selector with an abstention fallback and a separately frozen tuning and deployment split.
+- trace: `experiments/exp300_calibration_layout_frontier.py`, `experiments/outputs/exp300.txt`, `experiments/outputs/exp300_calibration_layout_frontier_smoke.json`.
+
+## Exp 301 — the explicit error budget abstains on every split (NEGATIVE / NEW INSIGHT)
+
+- Plain: We asked whether the tuning evidence was strong enough to deploy a policy under a fixed error cap. It was not. The bound would still allow too many errors on the remaining sensors even if tuning saw zero failures.
+- Setup: `experiments/exp301_calibration_error_budget.py` freezes 23 distinct Exp 300 policies and uses 64 fresh window-fault tables and 28 outside-family double spikes. A sensor fails if any of its task/reserve answers is wrong. Sixteen seeded uniform splits tune on 48 and hold out 16. Use exact hypergeometric inversion and a familywise tail adjustment. Compare tuning-rate selection and the generic veto. Frozen at 9a902a0. Timed preflight projected under the 30-minute limit. Local run used zero model calls.
+- Result: Instrument valid. Bounded selects the abstention fallback in all 16 splits, producing zero correct and zero wrong answers. Naive and generic breach the cap in two splits each, and both breach it on the outside family for every repeated choice. The best observed remaining upper count is six. The post-run zero-error upper is four of 16, above the 1/5 cap. Replay matches apart from timings.
+- Implication: Finite-population evidence. Familywise control and limited labels can make nontrivial selection impossible before considering model quality. Preflight feasibility on the frozen library and likely errors before launching confirmation.
+- Honest caveat: Deterministic synthetic fault tables and a supplied finite population. The risk unit is any error per sensor, the splits overlap, and the bound does not transfer to the separate fault family.
+- Verdict: NEGATIVE / NEW INSIGHT. The cap condition holds via abstention. The nonfallback and correct-answer gates fail.
+- Verifier: agree. Detached reconstruction recomputed the sensor failures, partitions, policy bounds, selection, and held-out scores.
+- Next: Preflight candidate multiplicity, sample size, and a plausible tuning error count before attempting a fresh capped selection.
+- trace: `experiments/exp301_calibration_error_budget.py`, `experiments/outputs/exp301.txt`, `experiments/outputs/exp301_calibration_error_budget_smoke.json`.
+
+## Exp 302 — a sized shortlist deploys but misses the required advantage over the full library (NEGATIVE / NEW INSIGHT)
+
+- Plain: Checking the sample size up front made it possible to deploy a policy under the sensor error cap. The smaller policy library deployed only one more time than the full library, below the planned advantage.
+- Setup: `experiments/exp302_calibration_shortlist_preflight.py` narrows the frozen 23-policy library to two using Exp 301 development data only. Each retained policy has eight failures among 64 development tables. The exact preflight sets 269 tuning observations out of 538 fresh sensor tables at 34 projected failures. The short and full libraries then share sixteen random splits. A disjoint 262-table fault family serves as descriptive stress. Frozen at 44ce879. Timed smoke projected under the 30-minute cap, and the full local run used zero model calls.
+- Result: Instrument valid. Preflight upper counts are 51 and 60 at the same projected error count. Shortlist deploys 16 times, full 15, with zero held-out cap breaches for either. Shortlist pooled correct 121829 versus full 103866. Deployment gain one misses the four-split gate. Shortlist selects the same policy throughout and fails on 70 of 262 outside-family tables. The generic reference fails on 50. Same-config replay matches apart from timings.
+- Implication: Finite-population evidence. Shortlisting can make a design feasible at its projected failure rate. Smaller actual tuning error counts can make the full library deploy as well. The outside failure is a distribution boundary on the certificate.
+- Honest caveat: Deterministic synthetic faults, overlapping splits, and a supplied guard. The projected rate is a development assumption. The confidence calculation applies within each randomized population split.
+- Verdict: NEGATIVE / NEW INSIGHT. The preflight repaired the no-deployment problem, while the shortlist missed its required comparative deployment gain.
+- Verifier: agree. Detached reconstruction checked shortlist selection, sample sizing, partitions, exact bounds, selections and held-out/stress scores. A certified generic policy counts as a deployment. The only fallback is the all-abstain outcome.
+- Next: Preflight separate evidence budgets for declared fault families and enforce all family-specific caps before choosing a policy.
+- trace: `experiments/exp302_calibration_shortlist_preflight.py`, `experiments/outputs/exp302.txt`, `experiments/outputs/exp302_calibration_shortlist_preflight_smoke.json`.
+
+## Exp 303 — transcript-specific abstention clears two fault-family caps (POSITIVE-SINGLE / NEW INSIGHT)
+
+- Plain: The controller learned when to skip four specific answers that had gone wrong before. On fresh faults it stayed within both error limits and answered more questions correctly than the generic controller.
+- Setup: `experiments/exp303_calibration_family_caps.py` uses Exp 301 and 302 only for development. Keep the two original query maps and two masked variants. Withhold each task and reserve position on the specific observed transcript where a development error occurred. The sites, tasks and five reads per deployed task are fixed. Freeze at 90f857a. Joint preflight uses 564 of 1128 fresh window tables and 498 of 996 fresh spike tables at alpha 1/160. Run 16 independently seeded pairs of samples and keep a disjoint 592-table stress family. Local run took 1.19 seconds and used zero model calls.
+- Result: Joint and window-only both select the masked targeted policy in all 16 splits. The joint upper count is seven on each holdout per split, and joint has zero held-out failures. Joint correct counts are 260825 window and 238055 spike versus generic 141504 and 230684, a 34.0% pooled gain. Across the three whole banks, masking removes 172, 310 and 262 wrong answers from that query map without a measured loss of correct answers. The selected mask has four task/transcript entries, all at reserve position 9. It has zero observed failures on the untouched stress family. Replay matches apart from timings.
+- Implication: Finite-population evidence. A failure localized to a specific answer after a fixed diagnostic can be removed without spending another read. The two bounds certify their declared complements. The second bound excludes the two unmasked policies throughout. The ablation chooses the same masked policy, so the extra bound provides no measured advantage in the chosen outcome.
+- Honest caveat: Synthetic sensor tables, overlapping splits, and a supplied guard. The mask uses development errors. The stress bank receives no bound and any family beyond these constructed banks can still expose a new failure.
+- Verdict: POSITIVE / NEW INSIGHT. Self-grade POSITIVE-SINGLE. Joint deploys at least 12 times, has zero cap breaches, beats generic on each held-out family and clears the 10% pooled improvement gate.
+- Verifier: agree. Detached raw-only reconstruction checked fresh bank construction, suppression, preflight, partitions, exact bounds, selections and audit scores. The lead checked public-decoder source fidelity and archived development-score replay.
+- Next: Replace observed-error masks with exhaustive checks of the reserve bit values consistent with each diagnostic transcript. Measure whether exact protection costs useful answers under the same sensing budget.
+- trace: `experiments/exp303_calibration_family_caps.py`, `experiments/outputs/exp303.txt`, `experiments/outputs/exp303_calibration_family_caps_smoke.json`.
+
+## Exp 304 — exhaustive support checks preserve coverage and expose an anchor-only ceiling (POSITIVE-SINGLE / NEW INSIGHT)
+
+- Plain: Checking every possible reserve reading replaced the learned skip rule with a guarantee for these sensor tables. The supplied anchors alone answered the most questions correctly.
+- Setup: `experiments/exp304_calibration_support_certificate.py` freezes Exp 303's targeted and generic query maps and learned position mask. Exact-position checks both possible sensor bits at each reserve position. Exact-observable withholds a decoder entry if either a compatible world makes its answer wrong or the entry is unreachable. It keeps the original anchor and decoder inputs. The anchor-only control chooses among the supplied anchors with zero calibration reads. All other arms take five calibration reads. Freeze at 172d17b. The full local run took about 0.95 seconds and used zero model calls.
+- Result: Across all 12288 compatible tables, exact-observable has zero wrong answers. On the fresh complement of 7260 tables it gives 213906 correct answers, or 98.72% of learned's 216677, clearing the 90% gate. Exact-position reproduces all four learned exclusions and matches learned on the entire domain. The anchor-only control gives 261360 correct answers on the fresh complement and 442368 on the full domain, both with zero errors. Replay matches apart from timings.
+- Implication: Exact finite-domain evidence. For any fixed diagnostic transcript and any reserve world, each sensor bit is possible. With one supplied anchor bit and no position input, a decoder can guarantee an answer only in anchor groups with unanimous target labels. The anchor-only control reaches that coverage ceiling. The utility of extra sensing therefore depends on restrictions on hidden reserve readings.
+- Honest caveat: The finite audit assumes fixed sensor tables and correct supplied anchors and task labels. Basis histories unseen in the guard lie outside the audit. The position-aware masks require known position. The exhaustive population weights each table equally.
+- Verdict: POSITIVE / NEW INSIGHT. Self-grade POSITIVE-SINGLE. Exact-observable has zero full-domain errors and retains more than 90% of positive learned coverage on the fresh complement.
+- Verifier: agree. Detached raw-only reconstruction checked the support masks, compatible domain, partition, fixed budgets, outcomes and coverage gate. The lead verified the source and replay of Exp 303 decoder masks.
+- Next: Identify which restrictions on unobserved sensor readings let diagnostics exceed the anchor-only ceiling. Use paired coverage witnesses and a fresh uncertainty envelope.
+- trace: `experiments/exp304_calibration_support_certificate.py`, `experiments/outputs/exp304.txt`, `experiments/outputs/exp304_calibration_support_certificate_smoke.json`.
+
+## Exp 305 — matched polarity laws change the minimum diagnostic budget (POSITIVE-SINGLE / NEW INSIGHT)
+
+- Plain: A sensor reading improved decisions when it revealed the sensor's polarity. When the same polarity was encoded across two readings, one reading did not help and the pair restored the gain.
+- Setup: `experiments/exp305_calibration_polarity_support.py` freezes a rising reserve step with two possible cuts and a shared polarity. In one sensor family the polarity is the bit at site 7. In the other it is the XOR of sites 7 and 11. Both families present identical paired reserve values and matched full-support diagnostic and basis/reserve marginals. Each has 1536 truth tables. Compile exact partial decoders against the declared supports and score 811 pairs with both truths outside the earlier banks. Compare anchor-only, basis with sensor, optimized singleton plus basis and the fixed diagnostic pair plus basis. Freeze at d8ad5ed. Local run took about 0.37 seconds and used zero model calls.
+- Result: All matched-policy arms have zero errors on the complete supports. The direct singleton gives 35660 correct on fresh pairs versus 29196 for anchor-only and basis with sensor. The parity singleton stays at 29196. Reading both sites in the parity family gives 35660 and matches the direct singleton's correct count on every fresh pair. The direct singleton applied to the parity twins gives 32528 correct and 2628 wrong across 278 failed sensors. Replay matches apart from timings.
+- Implication: Exact finite-domain evidence about conditional support. The parity law leaves both polarities possible after any singleton, so it preserves the ambiguity from the anchor-only ceiling. The pair identifies polarity and restores the decoder's useful support. Matching the diagnostic and reserve marginals does not establish that an existing decoder transfers.
+- Honest caveat: The polarity laws, tasks, and anchors are supplied in a finite synthetic fixture. Fresh pairs exclude the named earlier fault banks. Their truth tables were within Exp 304's exhaustive domain; the paired polarity laws and policies are new here. The exact supports are supplied to the compiler. Of the fresh pairs, 533 identical truth tables appear on both sides as intentional matched controls.
+- Verdict: POSITIVE / NEW INSIGHT. Self-grade POSITIVE-SINGLE. The direct extra read beats both controls by more than one correct answer per sensor in aggregate. The parity singleton ties both controls and the parity pair recovers the direct gain without in-family errors.
+- Verifier: agree. The detached reconstruction independently checked the supports, marginals, legal query choices, observation collision, paired audits and all frozen gates. The lead checked the archive provenance and source hashes.
+- Next: Compile a single safe controller when the diagnostic law is unknown. Identify which observations resolve the ambiguity within the union and whether separate legal calibration evidence can recover the remaining coverage.
+- trace: `experiments/exp305_calibration_polarity_support.py`, `experiments/outputs/exp305.txt`, `experiments/outputs/exp305_calibration_polarity_support_smoke.json`.
+
+## Exp 306 — early stopping preserves safe coverage when the sensor law is unknown (POSITIVE-SINGLE / NEW INSIGHT)
+
+- Plain: When the sensor law was unknown, the controller read one diagnostic site first. It asked for the second reading only when that reading could help and matched the always-read policy.
+- Setup: `experiments/exp306_calibration_unknown_polarity.py` hides the law identity and compiles the exact union of the two Exp 305 supports, with 2304 distinct truth tables. Compare anchor-only, best union singleton, fixed diagnostic pair, and a controller that queries site 11 first. It queries site 7 only when site 11 reads zero. All sensor arms use one anchor and a reserve sensor bit with no position input. The known-law oracle is descriptive. Reuse all 1536 matched pairs and the 811-pair confirmation subset. Freeze at aee4720. Local execution took about 0.74 seconds and used zero model calls.
+- Result: All union policies make zero wrong answers on both complete supports. On each confirmation side adaptive matches every answer and wrong mask of the fixed pair, with 33383 correct versus 29196 for the optimal singleton. Adaptive takes 16128 extra reads versus 19464 for fixed, saving 3336 extra reads per side. The oracle gives 35660 correct. The union policy matches the oracle's correct count in the agreement stratum. The collision in the ambiguity stratum has identical basis and every diagnostic bit, plus the same reserve decoder input, and opposite task targets. Replay matches apart from timings.
+- Implication: Exact finite-domain evidence. When the first reading shows that the two possible laws agree, the second reading can expose polarity. Otherwise both polarities remain possible even after observing all allowed calibration sites. Early stopping therefore saves reads while preserving the exact fixed-pair coverage on this support.
+- Honest caveat: The two possible sensor laws, tasks, and anchors are supplied in a finite synthetic fixture. The same paired audit cohort is reused from Exp 305. Read savings are for extra diagnostics, excluding the four fixed basis reads and the reserve sensor read.
+- Verdict: POSITIVE / NEW INSIGHT. Self-grade POSITIVE-SINGLE. Adaptive has zero errors, matches all fixed-pair masks, gains 4187 correct answers per confirmation side, and averages fewer than the allowed seven extra reads per four task cells.
+- Verifier: agree. The detached reconstruction checked the union, compiled arms, full and confirmation masks and counts, read gate, and full-transcript collision. The lead confirmed the frozen archive identities and the early-exit read trace.
+- Next: The autonomous research cycle ends here at the user's request.
+- trace: `experiments/exp306_calibration_unknown_polarity.py`, `experiments/outputs/exp306.txt`, `experiments/outputs/exp306_calibration_unknown_polarity_smoke.json`.
+
+## Motor-anchor provenance addendum
+
+The original motor-anchor series was cherry-picked onto the branch based on
+`main` for PR #86. The commit trailers preserve the original identities.
+Use the corresponding published commit to inspect a frozen design from a
+checkout of the merged history. This addendum records the mapping and leaves
+the historical entries and archived receipts intact.
+
+| Record | Original commit | Published commit |
+| --- | --- | --- |
+| Exp 290 freeze | `bb1dfd4f3c03` | `7a5ff50f4737` |
+| Exp 291 freeze | `d891623b722e` | `70ffcaa02e45` |
+| Exp 292 freeze | `0d5492273a7d` | `d4b69829f2d6` |
+| Exp 293 freeze | `f2aeb09a5961` | `ae081a22dd0f` |
+| Exp 294 freeze | `e3813453738e` | `d4518571d4fe` |
+| Exp 295 freeze | `56375af0d67f` | `6e8bccb4b7a2` |
+| Exp 296 freeze | `f6cf3ddc6272` | `d6cdb332bda5` |
+| Exp 297 freeze | `4ab9b1023e11` | `9e105cf41273` |
+| Exp 298 freeze | `52c4f03f8e47` | `16b32bc808c0` |
+| Exp 299 freeze | `91ef0821f3d1` | `46898b21e3a5` |
+| Exp 300 freeze | `59ece85e6975` | `96ef3ea4d934` |
+| Exp 301 freeze | `9a902a0b4a28` | `ab13758eb6f4` |
+| Exp 302 freeze | `44ce8799d96d` | `c8515d5ac54d` |
+| Exp 303 freeze | `90f857abc90a` | `b5e4e3069a4c` |
+| Exp 304 freeze | `172d17bebe85` | `ba07d8636c7c` |
+| Exp 305 freeze | `d8ad5ed4ae82` | `d4cbb821015c` |
+| Exp 306 freeze | `aee47203f2fc` | `b97cdb006859` |
+| Build exact motor-anchor feasibility fixture | `2da1f8bbb619` | `2b91953bb13f` |
+| Add reusable finite decision calibration command | `3461636b59a2` | `a69116dbac2b` |
+
+Replay the historical Exp 296 receipt from published result commit
+`2b4363c983d0` to reproduce its raw read traces and source hashes. At the PR
+tip, the targeted planner stops before spending reads that cannot yield a
+certificate. This changes 72 targeted traces in a replay of Exp 296 and reduces
+targeted reads from 366 to 279. Certification coverage, reserve errors, and the
+verdict match the archived receipt.

@@ -1,0 +1,18 @@
+{
+  "audit_pairs": 32,
+  "cpu_seconds": 0.132713,
+  "full_receipt_sha256": "074688be88bdbaa1c18987437854ddcf0a3baeb2482df8536b2e666c7d67b32b",
+  "projection_seconds": 6.434529975056648,
+  "scope": "timing sample",
+  "source_sha256": {
+    "earlier": "c13be3d5d46b1d4316ca34ee03e1dc121a74ba1f35a8b34eb8a22b5e765ac8ae",
+    "runner": "184819724d84eba200a5393d9bec7cd70dd6aeb08b414b1a8889ff683f0480c3",
+    "support": "68431f3ad7e4f2970a3b61c9f5d94ac70c921560ddc4237236a56050affaac77"
+  },
+  "support_sizes": {
+    "direct": 1536,
+    "parity": 1536
+  },
+  "wall_budget_seconds": 1800,
+  "wall_seconds": 0.13405270781368017
+}

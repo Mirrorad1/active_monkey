@@ -1,0 +1,7 @@
+# Finite decision calibration command
+
+Provide a core planner for binary sensor and anchor tables over explicitly enumerated worlds. A calibration problem specifies a uniform set of distinct sensor models, candidate anchor tables, one decision target, required initial reads, legal adaptive reads, a budget, and reserve worlds. World IDs are table row indices. The planner sees only this input and the observation history. It selects a task-directed or information-guided query, certifies a single anchor and decoder over the surviving models, or abstains with a specific status.
+
+Expose JSON input and output through `python -m active_loop.cli.calibrate`. The plan command requests the next read or returns a policy. The simulate command acts as an external sensor, supplies recorded outcomes to the same planner, and audits errors on reserve states. The deployment policy gets only the chosen anchor and observed sensor bit. The holdout is excluded from all legal calibration queries.
+
+Use the Exp 295 raw results as the first compatibility gate. Replay both adaptive traces for every recorded cell, comparing queries, signal values, read count, certification, and holdout failure flags. Focused tests also exercise contradictory observations, abstention, overlap detection, out-of-class simulation, and the CLI entry point. Keep the frozen experiment source intact. A second numbered study will predeclare cost and safety gates for a different sensor family.

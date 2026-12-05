@@ -184,13 +184,37 @@ def _trace_paths():
 # Tests
 # ---------------------------------------------------------------------------
 
+def _assert_accounted_numbers(nums, reservations):
+    """No undocumented gaps, duplicate numbers, or stale cross-branch reservations."""
+    assert nums and len(nums) == len(set(nums)), "Missing or duplicate log numbers"
+    reserved = set()
+    for row in reservations:
+        n = row["number"]
+        assert isinstance(n, int) and not isinstance(n, bool) and n > 0
+        assert n not in reserved and n not in nums, "Stale or duplicate reservation"
+        assert row["status"] == "reserved-on-other-local-ref"
+        assert re.fullmatch(r"[0-9a-f]{40}", row["commit"]), "Reservation needs a pinned commit"
+        assert row["title"].startswith(f"exp{n}:"), "Reservation title/ID drift"
+        reserved.add(n)
+    assert set(range(1, max(nums) + 1)) - set(nums) == reserved, "Undocumented gap or orphan reservation"
+
+
 def test_md_no_gaps():
-    """Experiment numbers in EXPERIMENTS.md are consecutive starting at 1."""
-    nums = _exp_md_numbers()
-    assert nums, "No experiments found in EXPERIMENTS.md"
-    assert nums == list(range(1, len(nums) + 1)), (
-        f"Gaps in EXPERIMENTS.md numbering: {nums}"
-    )
+    """Every ID is logged here or explicitly reserved by a pinned other-branch study."""
+    import json
+    path = ROOT / "experiments/number_reservations.json"
+    metadata = json.loads(path.read_text()) if path.exists() else {"schema_version": 1, "reservations": []}
+    assert metadata["schema_version"] == 1
+    _assert_accounted_numbers(_exp_md_numbers(), metadata["reservations"])
+
+
+def test_number_guard_rejects_unrecorded_stale_and_drifting_reservations():
+    import pytest
+    row = {"number": 2, "commit": "a" * 40, "title": "exp2: occupied elsewhere", "status": "reserved-on-other-local-ref"}
+    _assert_accounted_numbers([1, 3], [row])
+    for nums, rows in [([1, 3], []), ([1, 2, 3], [row]), ([1, 3], [dict(row, title="exp99: wrong")]), ([1, 3], [dict(row, commit="bad")])]:
+        with pytest.raises(AssertionError):
+            _assert_accounted_numbers(nums, rows)
 
 
 def test_js_count_matches_md():

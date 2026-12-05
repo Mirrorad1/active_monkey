@@ -565,6 +565,31 @@ step 0.
   over no-signal + nonzero token↔private-state MI + collapse under receiver-side token relabeling. Card:
   `loop/directions/emergent-communication.md`.
 
+### 3i. Codex-led motor-anchor track (Exp 290–306)
+
+The isolated research track tested one-bit motor anchors in exact finite worlds.
+Exp 290 is NEGATIVE: the decision-weighted rule beat predictive selection and
+lost to fixed wait and residual-only. Exp 291 is POSITIVE-SINGLE: legal probe
+policies distinguish universal anchors from task-dependent menus. Exp 292
+extends coverage with partial calibration inside a supplied model class and
+documents false guarantees under a held-out sensor shift. Exp 293 is MIXED:
+equal-budget concentration helps nominally, while cross-talk protection removes the gain.
+Exp 294 is NEGATIVE: identifying the interaction provides no decision gain over detection.
+Exp 295 is POSITIVE-SINGLE: pair tasks need more calibration and task-directed queries save reads.
+Exp 296 is POSITIVE-SINGLE: the reusable calibrator transfers to a limit-switch family.
+Exp 297 is POSITIVE-SINGLE: selective abstention recovers coverage inside a specified fault envelope.
+Exp 298 is NEGATIVE: task-weighted diagnostic reads tie the generic veto rule.
+Exp 299 is NEGATIVE: extra access changes observability without improving the one-read policy.
+Exp 300 is NEGATIVE: the selected layout improves observability and increases held-out errors.
+Exp 301 is NEGATIVE: the finite-population error cap never certifies deployment.
+Exp 302 is NEGATIVE: sample sizing enables deployment, and the shortlist misses its comparative gate.
+Exp 303 is POSITIVE-SINGLE: transcript-specific abstention clears two fault-family caps.
+Exp 304 is POSITIVE-SINGLE: exact support preserves coverage and proves the anchor-only ceiling.
+Exp 305 is POSITIVE-SINGLE: matched polarity laws change the minimum diagnostic budget.
+Exp 306 is POSITIVE-SINGLE: early stopping preserves exact coverage with fewer diagnostics.
+The Codex-led cycle ended after Exp 306 at the user's request.
+See `docs/research/motor-anchor-checkpoint.md`.
+
 ## 4. The two loops (IMPORTANT — don't confuse them)
 
 This repo contains **two different "loops."** "Continue the moonshot" means loop B.
