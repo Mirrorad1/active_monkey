@@ -18,7 +18,7 @@ window.AM_CHAPTERS = [
   { id:"growth",     act:"VI",  label:"Growth",     question:"Can it notice its worldview is too small?", color:"wall" }
 ];
 
-window.AM_TALLY = { total:292, breakthrough:9, positive:128, wall:72, partial:83, from:4.81, to:4.00 };
+window.AM_TALLY = { total:293, breakthrough:9, positive:129, wall:72, partial:83, from:4.81, to:4.00 };
 
 /* Hero surprise series — logged readings from EXPERIMENTS.md only.
    Exp 1 (held-out English corpus): uniform 4.81 → learned 4.00 bits/char.
@@ -3109,7 +3109,16 @@ window.AM_EXPERIMENTS = [
     result:"POSITIVE-SINGLE. Joint deploys every time, with zero held-out failures and 34.0 percent more pooled correct answers than generic.",
     implication:"Four learned answer suppressions preserve observed correct answers. The window-only ablation chooses the same policy.",
     caveat:"Synthetic sensor tables, overlapping splits, and a supplied guard.",
-    trace:{ script:"experiments/exp303_calibration_family_caps.py", output:"experiments/outputs/exp303.txt" } }
+    trace:{ script:"experiments/exp303_calibration_family_caps.py", output:"experiments/outputs/exp303.txt" } },
+  { n:304, kind:"positive", chapter:"frontier",
+    title:"Exact support reproduces the learned mask",
+    one:"A position-free guard retains almost all of the learned mask's correct answers. Anchor-only coverage is higher.",
+    plain:"Checking every possible reserve reading replaced the learned skip rule with a guarantee for these sensor tables. The supplied anchors alone answered the most questions correctly.",
+    setup:"Exhaustive audit of 12288 compatible sensor tables, with 7260 outside all earlier banks. Fixed query maps and an anchor-only control.",
+    result:"POSITIVE-SINGLE. The exact decoder makes zero errors and keeps 98.72 percent of the learned mask's correct answers on the new tables.",
+    implication:"When both reserve readings are possible at every world, the strongest supplied anchor sets the zero-error coverage ceiling.",
+    caveat:"The finite audit assumes fixed sensor tables and correct supplied anchors and task labels.",
+    trace:{ script:"experiments/exp304_calibration_support_certificate.py", output:"experiments/outputs/exp304.txt" } }
 ];
 
 /* Narrative beats that sit BETWEEN experiments on the timeline. */

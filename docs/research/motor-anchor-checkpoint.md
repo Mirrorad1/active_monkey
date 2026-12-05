@@ -122,6 +122,14 @@ Each of the 16 paired splits samples 564 of 1128 window tables and 498 of 996 sp
 
 The statistical framing follows established simultaneous risk control. This experiment uses exact hypergeometric bounds for finite sensor populations and fixed answer suppression on observable transcripts. [Learn Then Test, Section 2.4](https://arxiv.org/abs/2110.01052).
 
+## Exact support and the anchor-only ceiling
+
+[Exp 304](../../experiments/exp304_calibration_support_certificate.py) checks both reserve sensor values for each diagnostic transcript. Both are possible because the diagnostic and basis sites are disjoint from reserve and the support includes every completion. The exact position-aware mask reproduces Exp 303's four learned exclusions. A mask on the original decoder entries can run without the position input. It makes zero errors across all 12288 compatible tables and keeps 213906 of the learned arm's 216677 correct answers on the 7260-table untouched complement. The retained local run took about 0.95 seconds and used zero model calls. [Raw exhaustive counts and compiled policies](../../experiments/outputs/exp304.txt).
+
+For a fixed transcript and choice of anchor, consider two reserve worlds with the same anchor bit and different target labels. Either world can have either sensor bit, so for each sensor bit there is a compatible world where each answer would be wrong. The decoder must abstain on both. A unanimous anchor group can be answered directly. This bounds no-position zero-error coverage for any policy with one bit from the supplied anchor menu and diagnostics restricted to non-reserve sites. The anchor-only control chooses the anchor with the most unanimous positions for each task. It attains the ceiling of 36 of 48 decisions per table and answers 261360 times on the untouched complement, with zero errors and no calibration reads.
+
+The [support-filter helper](../../active_loop/calibration_support.py) accepts masks of worlds where zero and one are possible. It returns the unsafe positions for a position-aware filter and the safe decoder for the original inputs. This is an application of checking all states consistent with an observation, as in [noise-free selective classification](https://jmlr.org/papers/volume11/el-yaniv10a/el-yaniv10a.pdf) and [collecting semantics](https://cs.nyu.edu/~pcousot/COUSOTpapers/POPL77.shtml).
+
 ## Next block
 
-Test whether observed-error suppression can be replaced by checking every reserve bit value consistent with a fixed diagnostic transcript. Measure coverage and correctness against the Exp 303 mask and the generic policy while holding tasks, query maps and sensing access fixed. Account for any observed coverage loss from the wider set of admissible assignments.
+Identify the restrictions on hidden reserve readings under which a matched diagnostic can exceed the anchor-only ceiling. Use explicit observational collisions to explain each blocked decision. Compare the diagnostic with the strongest anchor-only control and validate the coverage gain on a fresh, precisely declared fault envelope.

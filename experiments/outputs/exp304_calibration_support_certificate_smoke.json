@@ -1,0 +1,21 @@
+{
+  "counts": {
+    "fresh": 44,
+    "full": 80,
+    "prior": 0,
+    "spike": 8,
+    "stress": 8,
+    "window": 20
+  },
+  "cpu_seconds": 0.085309,
+  "full_receipt_sha256": "c13be3d5d46b1d4316ca34ee03e1dc121a74ba1f35a8b34eb8a22b5e765ac8ae",
+  "projection_seconds": 13.286137676239013,
+  "scope": "smoke timing probe",
+  "source_sha256": {
+    "prior_receipt": "29a7d208f61c4fb18659fe3c1b48abcd6fe8303ad29c42128355ec72ac0ca974",
+    "runner": "18156fce365ff47546c460284aec9387942acbc16b4ad27db97839053917849d",
+    "support": "68431f3ad7e4f2970a3b61c9f5d94ac70c921560ddc4237236a56050affaac77"
+  },
+  "wall_budget_seconds": 1800,
+  "wall_seconds": 0.08649829216301441
+}
