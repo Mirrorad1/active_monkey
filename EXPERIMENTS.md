@@ -10727,3 +10727,15 @@ coalescence synthesis over Exp 275–277.
 - Verifier: agree. Detached reconstruction checked the design and outside pools, query choices, reserve masks, and frozen gates.
 - Next: Give the diagnostic access to a new position while holding read cost fixed and keeping the deployment bank disjoint.
 - trace: `experiments/exp298_calibration_fault_diagnostics.py`, `experiments/outputs/exp298.txt`, `experiments/outputs/exp298_calibration_fault_diagnostics_smoke.json`.
+
+## Exp 299 — one new diagnostic site expands observability but fails the decision gate (NEGATIVE / NEW INSIGHT)
+
+- Plain: A new place to take a sensor reading could reveal faults that were invisible before. The controller never chose that reading at the one-read budget. Forcing it caught some of those faults and increased the total number of wrong answers.
+- Setup: `experiments/exp299_calibration_diagnostic_access.py` tests 96 guarded, 184 hidden window, and 56 hidden reserve-spike sensor tables across 12 tasks for 4032 cells. The same reserve positions apply to every arm. Design selects one prospective site; existing and expanded arms use the same one-read selector. A forced-site arm and a no-extra arm diagnose the allocation tradeoff. All tasks, anchors, and finite worlds are supplied. Frozen at 91ef082. Timed preflight projected under the 30-minute cap. Local execution used zero model calls.
+- Result: Instrument valid. All site design scores tie at 208 and the frozen tie break selects position 3. Expanded and existing choose the same query in every cell and both yield 624 window vetoes, 3796 correct and 24 wrong reserve answers. The gain is zero against the 1/10 gate. Controls have zero errors and vetoes. Expanded vetoes zero previously indistinguishable window tables. Forced position 3 vetoes eight formerly invisible tables, with 4788 correct and 136 wrong answers in aggregate. All spike vetoes are zero. Replay matches apart from timings.
+- Implication: Finite-suite evidence. Under complete legal access, the selected site makes 20 previously indistinguishable window tables distinguishable. That added information does not guarantee the budgeted selector uses it, and forcing it changes the tradeoff between correct and incorrect answers.
+- Honest caveat: Constructed deterministic states with supplied sensor models. Window and spike pools overlap at eight tables and are scored separately. Full-trace counts and cross-site sensitivity are descriptive.
+- Verdict: NEGATIVE / NEW INSIGHT on budgeted access, allocation, and the coverage/error tradeoff.
+- Verifier: agree. Detached raw-only reconstruction checked the site choice, paired queries, decoder outcomes, and frozen criteria.
+- Next: Compare proposed measurement layouts by both their complete-access ambiguity and their decision frontier under a fixed read budget, with independent design and evaluation fault families.
+- trace: `experiments/exp299_calibration_diagnostic_access.py`, `experiments/outputs/exp299.txt`, `experiments/outputs/exp299_calibration_diagnostic_access_smoke.json`.

@@ -1,6 +1,6 @@
 # Motor anchor research checkpoint
 
-**Phase:** Exp 298 complete. Task-weighted diagnostics tie generic fault detection.
+**Phase:** Exp 299 complete. New diagnostic access improves physical distinguishability but fails the one-read decision gate.
 
 **Question:** At a fixed information budget, which motor facts should an agent receive before it interacts with a partially observable world?
 
@@ -90,6 +90,12 @@ The [finite calibration command](finite-calibration.md) exposes partial decoders
 
 None of the diagnostics detects a reserve-only spike. In a post-run trace comparison, 36 of 84 window faults share all legal readings with a guarded model. Even using every currently allowed query cannot veto those faults. The remaining 48 window tables have at least one separating legal trace with all queries available. The single-read generic rule detects 12. These counts concern vetoes and do not by themselves establish useful deployment coverage. The [raw receipt](../../experiments/outputs/exp298.txt) and [diagnostic note](motor-anchor-fault-diagnostics.md) retain both tradeoffs.
 
+## Diagnostic access
+
+[Exp 299](../../experiments/exp299_calibration_diagnostic_access.py) expands the position grid and keeps existing diagnostics and prospective sites separate from the common deployment bank. All four prospective sites tie at a design veto score of 208, so the frozen tie break chooses position 3. With one extra read, the expanded selector chooses the same existing position as the old selector in all 4032 cells. Both veto 624 window sensor-task cells and produce 24 wrong and 3796 correct reserve answers.
+
+Position 3 makes 20 previously indistinguishable window faults distinguishable using the full legal trace. Forcing that read catches eight of those faults, while raising total window errors to 136 and raising correct answers to 4788. This separates the value of access from the value of a particular read allocation. The alternative sites give different held-out trace ceilings despite tying on the design score. See the [raw results](../../experiments/outputs/exp299.txt) and [access note](motor-anchor-diagnostic-access.md).
+
 ## Next block
 
-Change observation access rather than reweighting the one-read score. Use a larger position grid with separate calibration, prospective diagnostic, and deployment banks. Compare allowing one physically targeted diagnostic position against spending the same read on the existing calibration surface. Freeze fault-family eligibility and any coverage loss bound before evaluation. Record matching traces to distinguish faults that were physically unobservable from defects a selector simply missed.
+Before testing another diagnostic ranking, develop a design-only frontier that reports both complete-access ambiguity and budgeted correct/incorrect/abstain tradeoffs for candidate sensing layouts. Compare layout choices selected on one design fault family and calibrated on another, then confirm on untouched deployment tables. Preserve Exp 298 and Exp 299 as negative compatibility fixtures. The existing goal-driven cycle supplies continuation.

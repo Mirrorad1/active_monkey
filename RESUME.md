@@ -565,7 +565,7 @@ step 0.
   over no-signal + nonzero token↔private-state MI + collapse under receiver-side token relabeling. Card:
   `loop/directions/emergent-communication.md`.
 
-### 3i. Codex-led motor-anchor track (Exp 290–298)
+### 3i. Codex-led motor-anchor track (Exp 290–299)
 
 The isolated research track tested one-bit motor anchors in exact finite worlds.
 Exp 290 is NEGATIVE: the decision-weighted rule beat predictive selection and
@@ -579,6 +579,7 @@ Exp 295 is POSITIVE-SINGLE: pair tasks need more calibration and task-directed q
 Exp 296 is POSITIVE-SINGLE: the reusable calibrator transfers to a limit-switch family.
 Exp 297 is POSITIVE-SINGLE: selective abstention recovers coverage inside a specified fault envelope.
 Exp 298 is NEGATIVE: task-weighted diagnostic reads tie the generic veto rule.
+Exp 299 is NEGATIVE: extra access changes observability without improving the one-read policy.
 See `docs/research/motor-anchor-checkpoint.md`.
 
 ## 4. The two loops (IMPORTANT — don't confuse them)

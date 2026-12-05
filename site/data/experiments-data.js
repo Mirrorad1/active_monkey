@@ -18,7 +18,7 @@ window.AM_CHAPTERS = [
   { id:"growth",     act:"VI",  label:"Growth",     question:"Can it notice its worldview is too small?", color:"wall" }
 ];
 
-window.AM_TALLY = { total:287, breakthrough:9, positive:127, wall:68, partial:83, from:4.81, to:4.00 };
+window.AM_TALLY = { total:288, breakthrough:9, positive:127, wall:69, partial:83, from:4.81, to:4.00 };
 
 /* Hero surprise series — logged readings from EXPERIMENTS.md only.
    Exp 1 (held-out English corpus): uniform 4.81 → learned 4.00 bits/char.
@@ -3064,7 +3064,16 @@ window.AM_EXPERIMENTS = [
     result:"NEGATIVE. Task-weighted and generic queries coincide in all cells. Their outside-window errors are both 204.",
     implication:"Reserve-only faults can share every legal calibration reading with guarded models.",
     caveat:"Constructed deterministic fault pools and a supplied model class.",
-    trace:{ script:"experiments/exp298_calibration_fault_diagnostics.py", output:"experiments/outputs/exp298.txt" } }
+    trace:{ script:"experiments/exp298_calibration_fault_diagnostics.py", output:"experiments/outputs/exp298.txt" } },
+  { n:299, kind:"wall", chapter:"frontier",
+    title:"New diagnostic access does not improve the budgeted decision rule",
+    one:"A previously unavailable site makes more faults distinguishable, but the one-read policy keeps choosing existing sites.",
+    plain:"A new place to take a sensor reading could reveal faults that were invisible before. The controller never chose that reading at the one-read budget. Forcing it caught some of those faults and increased the total number of wrong answers.",
+    setup:"4032 cells on a 16-position grid. The matched one-read arms share fault banks, calibration basis, and deployment reserve.",
+    result:"NEGATIVE. Expanded and existing agree in every cell. Forced use of the new site vetoes eight formerly invisible tables and raises window errors from 24 to 136.",
+    implication:"Measure diagnostic access and the policy that allocates it separately.",
+    caveat:"Constructed deterministic states with supplied sensor models.",
+    trace:{ script:"experiments/exp299_calibration_diagnostic_access.py", output:"experiments/outputs/exp299.txt" } }
 ];
 
 /* Narrative beats that sit BETWEEN experiments on the timeline. */
