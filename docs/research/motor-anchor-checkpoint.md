@@ -130,6 +130,14 @@ For a fixed transcript and choice of anchor, consider two reserve worlds with th
 
 The [support-filter helper](../../active_loop/calibration_support.py) accepts masks of worlds where zero and one are possible. It returns the unsafe positions for a position-aware filter and the safe decoder for the original inputs. This is an application of checking all states consistent with an observation, as in [noise-free selective classification](https://jmlr.org/papers/volume11/el-yaniv10a/el-yaniv10a.pdf) and [collecting semantics](https://cs.nyu.edu/~pcousot/COUSOTpapers/POPL77.shtml).
 
+## Polarity and diagnostic budget
+
+[Exp 305](../../experiments/exp305_calibration_polarity_support.py) varies how a latent sensor polarity is encoded in the non-reserve readings. Site 7 reveals it in the direct family. Sites 7 and 11 together reveal it in the parity family. The paired sensors have identical reserve bits and can differ only at site 7. Each supplied support contains 1536 tables and the full-support marginals match. The 811 fresh pairs exclude the designated earlier fault banks on both sides. Both truth tables were in Exp 304's exhaustive audit, which did not use these paired laws.
+
+The direct singleton increases correct coverage from 29196 to 35660 on the fresh bank. In the parity family every singleton leaves both polarities possible, including when the singleton reads site 7 or 11. That limit ties anchor-only at 29196. The matched two-site decoder gives 35660 and matches the direct singleton on every fresh pair. The recorded collision for the interval task gives the same observed input at positions 1 and 5 despite opposite target labels. All within-family policies produce zero errors on both full supports. The direct singleton produces 2628 wrong answers on the parity twins. [Raw paired results](../../experiments/outputs/exp305.txt).
+
+The XOR construction is the standard case where two observations together contain information absent from each alone. This experiment traces its consequence for exact decision coverage under matched sensor and diagnostic marginals. [Williams and Beer](https://arxiv.org/abs/1004.2515).
+
 ## Next block
 
-Identify the restrictions on hidden reserve readings under which a matched diagnostic can exceed the anchor-only ceiling. Use explicit observational collisions to explain each blocked decision. Compare the diagnostic with the strongest anchor-only control and validate the coverage gain on a fresh, precisely declared fault envelope.
+Compile a single safe policy on the union of the two polarity laws and measure the coverage cost of withholding the law identity. Check whether observations that make the two laws agree yield useful conditional certificates, then identify what separate legal calibration could resolve the remaining ambiguity.

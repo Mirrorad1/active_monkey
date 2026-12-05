@@ -18,7 +18,7 @@ window.AM_CHAPTERS = [
   { id:"growth",     act:"VI",  label:"Growth",     question:"Can it notice its worldview is too small?", color:"wall" }
 ];
 
-window.AM_TALLY = { total:293, breakthrough:9, positive:129, wall:72, partial:83, from:4.81, to:4.00 };
+window.AM_TALLY = { total:294, breakthrough:9, positive:130, wall:72, partial:83, from:4.81, to:4.00 };
 
 /* Hero surprise series — logged readings from EXPERIMENTS.md only.
    Exp 1 (held-out English corpus): uniform 4.81 → learned 4.00 bits/char.
@@ -3118,7 +3118,16 @@ window.AM_EXPERIMENTS = [
     result:"POSITIVE-SINGLE. The exact decoder makes zero errors and keeps 98.72 percent of the learned mask's correct answers on the new tables.",
     implication:"When both reserve readings are possible at every world, the strongest supplied anchor sets the zero-error coverage ceiling.",
     caveat:"The finite audit assumes fixed sensor tables and correct supplied anchors and task labels.",
-    trace:{ script:"experiments/exp304_calibration_support_certificate.py", output:"experiments/outputs/exp304.txt" } }
+    trace:{ script:"experiments/exp304_calibration_support_certificate.py", output:"experiments/outputs/exp304.txt" } },
+  { n:305, kind:"positive", chapter:"frontier",
+    title:"Matched polarity laws change the diagnostic budget",
+    one:"One read helps when it reveals polarity. A two-site encoding needs both readings for the same coverage gain.",
+    plain:"A sensor reading improved decisions when it revealed the sensor's polarity. When the same polarity was encoded across two readings, one reading did not help and the pair restored the gain.",
+    setup:"Two matched 1536-table supports and 811 confirmation pairs. Compare anchor-only, basis, optimal singleton and a fixed two-site read.",
+    result:"POSITIVE-SINGLE. One read raises correct coverage from 29196 to 35660 in the direct family. The parity family requires the pair to match that gain.",
+    implication:"Matched marginal statistics leave different decision support after a diagnostic reading.",
+    caveat:"The polarity laws, tasks, and anchors are supplied in a finite synthetic fixture.",
+    trace:{ script:"experiments/exp305_calibration_polarity_support.py", output:"experiments/outputs/exp305.txt" } }
 ];
 
 /* Narrative beats that sit BETWEEN experiments on the timeline. */
