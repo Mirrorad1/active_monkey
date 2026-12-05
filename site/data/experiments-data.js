@@ -18,7 +18,7 @@ window.AM_CHAPTERS = [
   { id:"growth",     act:"VI",  label:"Growth",     question:"Can it notice its worldview is too small?", color:"wall" }
 ];
 
-window.AM_TALLY = { total:290, breakthrough:9, positive:127, wall:71, partial:83, from:4.81, to:4.00 };
+window.AM_TALLY = { total:291, breakthrough:9, positive:127, wall:72, partial:83, from:4.81, to:4.00 };
 
 /* Hero surprise series — logged readings from EXPERIMENTS.md only.
    Exp 1 (held-out English corpus): uniform 4.81 → learned 4.00 bits/char.
@@ -3091,7 +3091,16 @@ window.AM_EXPERIMENTS = [
     result:"NEGATIVE. Every bounded split abstains. At zero tuning errors the holdout upper bound is 4 of 16, versus the 20 percent cap.",
     implication:"Check the best-case confidence bound before running a risk-controlled comparison.",
     caveat:"Deterministic synthetic fault tables and a supplied finite population.",
-    trace:{ script:"experiments/exp301_calibration_error_budget.py", output:"experiments/outputs/exp301.txt" } }
+    trace:{ script:"experiments/exp301_calibration_error_budget.py", output:"experiments/outputs/exp301.txt" } },
+  { n:302, kind:"wall", chapter:"frontier",
+    title:"The sized shortlist misses its deployment advantage",
+    one:"Preflight finds a feasible evidence budget, and the full library also deploys on nearly every fresh split.",
+    plain:"Checking the sample size up front made it possible to deploy a policy under the sensor error cap. The smaller policy library deployed only one more time than the full library, below the planned advantage.",
+    setup:"23 frozen policies, a two-policy development shortlist, and sixteen matched splits of 538 fresh sensor tables.",
+    result:"NEGATIVE. Shortlist deploys 16 times and full 15. Neither breaches the in-family cap, while the shortlisted policy breaches it on the separate stress family.",
+    implication:"Candidate count changes the confidence bound, while stress transfer needs separate evidence.",
+    caveat:"Deterministic synthetic faults, overlapping splits, and a supplied guard.",
+    trace:{ script:"experiments/exp302_calibration_shortlist_preflight.py", output:"experiments/outputs/exp302.txt" } }
 ];
 
 /* Narrative beats that sit BETWEEN experiments on the timeline. */

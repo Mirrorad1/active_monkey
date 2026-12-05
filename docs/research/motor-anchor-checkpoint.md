@@ -1,6 +1,6 @@
 # Motor anchor research checkpoint
 
-**Phase:** Exp 301 complete. The exact error cap abstains on every split and exposes a sample-design feasibility check.
+**Phase:** Exp 302 complete. A feasible shortlist deploys reliably in-family and fails the comparative gain gate.
 
 **Question:** At a fixed information budget, which motor facts should an agent receive before it interacts with a partially observable world?
 
@@ -108,6 +108,12 @@ A repeated run matched apart from timings. The local batch took about 0.38 secon
 
 The post-run feasibility check explains why this split cannot qualify: with 48 tuning tables and 16 held out, even zero tuning failures leaves an upper allowance of four held-out failures, or 25%. Actual tuning errors raise the bound further. The replicate run matches apart from timings. The batch took about 0.07 seconds locally with zero model calls.
 
+## Sample-sized shortlist
+
+[Exp 302](../../experiments/exp302_calibration_shortlist_preflight.py) preselects two policies using only Exp 301. The preflight sizes 269 tuning tables from 538 fresh faults. At 34 projected failures the two-policy upper allowance is 51 of 269 and the full-library allowance is 60, compared with the 20% cap. Actual tuning failures are lower than projected. Across 16 paired splits, shortlist deploys 16 times and full deploys 15, below the required four-split gain. Neither breaches the same-family held-out cap.
+
+The shortlist produces 121829 correct answers across pooled repetitions, versus 103866 for the full library. The shortlist selects the same policy every time and that policy breaches the cap on the disjoint stress family. Raw scores and split selections are in [Exp 302's receipt](../../experiments/outputs/exp302.txt). The [method note](motor-anchor-shortlist-preflight.md) distinguishes cap feasibility, the measured comparative gate, and stress transfer.
+
 ## Next block
 
-Use the zero-error feasibility check before spending on a new risk study. Choose the candidate library and evidence budget on separate development families, and require an adequate bound at a plausible tuning error count before opening confirmation. Compare the power gained by preselecting a small policy library with the loss of coverage options. Keep uniform without-replacement splits distinct from the outside-family stress test. Retain the exact bound helper and all-abstain trace as compatibility checks.
+Stop treating candidate-count reduction as a substitute for cross-family evidence. Test a policy that is required to clear a separately sized bound on each of two declared fault families. Preflight every family and the joint multiplicity adjustment before running confirmation. Use Exp 301 and Exp 302 scores as development only. Reserve a genuinely untouched fault family for descriptive stress, and compare useful answers against a cheap abstention or generic reference. Track any change to sensing access separately.

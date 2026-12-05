@@ -1,7 +1,7 @@
 """Finite-population error bounds for a frozen collection of policies."""
 
 from fractions import Fraction
-from math import comb
+from math import ceil, comb
 
 
 def remaining_error_upper(population: int, sampled: int, seen: int, alpha: Fraction) -> int:
@@ -47,3 +47,26 @@ def select_policy(
         if risk <= cap:
             qualified.append((correct, -errors, -index))
     return -max(qualified)[2] if qualified else None
+
+
+def first_feasible_sample(
+    population: int,
+    minimum: int,
+    maximum: int,
+    projected_rate: Fraction,
+    cap: Fraction,
+    candidates: int,
+) -> tuple[int, int, int] | None:
+    """Return sample size, projected failures, and upper remaining failures."""
+    if (
+        not 0 < minimum <= maximum < population or not 0 <= projected_rate <= 1
+        or not 0 <= cap <= 1 or candidates < 1
+    ):
+        raise ValueError("invalid risk preflight parameters")
+    alpha = Fraction(1, 20 * candidates)
+    for sampled in range(minimum, maximum + 1):
+        projected = ceil(sampled * projected_rate)
+        upper = remaining_error_upper(population, sampled, projected, alpha)
+        if Fraction(upper, population - sampled) <= cap:
+            return sampled, projected, upper
+    return None

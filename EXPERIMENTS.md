@@ -10763,3 +10763,15 @@ coalescence synthesis over Exp 275–277.
 - Verifier: agree. Detached reconstruction recomputed the sensor failures, partitions, policy bounds, selection, and held-out scores.
 - Next: Preflight candidate multiplicity, sample size, and a plausible tuning error count before attempting a fresh capped selection.
 - trace: `experiments/exp301_calibration_error_budget.py`, `experiments/outputs/exp301.txt`, `experiments/outputs/exp301_calibration_error_budget_smoke.json`.
+
+## Exp 302 — a sized shortlist deploys but misses the required advantage over the full library (NEGATIVE / NEW INSIGHT)
+
+- Plain: Checking the sample size up front made it possible to deploy a policy under the sensor error cap. The smaller policy library deployed only one more time than the full library, below the planned advantage.
+- Setup: `experiments/exp302_calibration_shortlist_preflight.py` narrows the frozen 23-policy library to two using Exp 301 development data only. Each retained policy has eight failures among 64 development tables. The exact preflight sets 269 tuning observations out of 538 fresh sensor tables at 34 projected failures. The short and full libraries then share sixteen random splits. A disjoint 262-table fault family serves as descriptive stress. Frozen at 44ce879. Timed smoke projected under the 30-minute cap, and the full local run used zero model calls.
+- Result: Instrument valid. Preflight upper counts are 51 and 60 at the same projected error count. Shortlist deploys 16 times, full 15, with zero held-out cap breaches for either. Shortlist pooled correct 121829 versus full 103866. Deployment gain one misses the four-split gate. Shortlist selects the same policy throughout and fails on 70 of 262 outside-family tables. The generic reference fails on 50. Same-config replay matches apart from timings.
+- Implication: Finite-population evidence. Shortlisting can make a design feasible at its projected failure rate. Smaller actual tuning error counts can make the full library deploy as well. The outside failure is a distribution boundary on the certificate.
+- Honest caveat: Deterministic synthetic faults, overlapping splits, and a supplied guard. The projected rate is a development assumption. The confidence calculation applies within each randomized population split.
+- Verdict: NEGATIVE / NEW INSIGHT. The preflight repaired the no-deployment problem, while the shortlist missed its required comparative deployment gain.
+- Verifier: agree. Detached reconstruction checked shortlist selection, sample sizing, partitions, exact bounds, selections and held-out/stress scores. A certified generic policy counts as a deployment. The only fallback is the all-abstain outcome.
+- Next: Preflight separate evidence budgets for declared fault families and enforce all family-specific caps before choosing a policy.
+- trace: `experiments/exp302_calibration_shortlist_preflight.py`, `experiments/outputs/exp302.txt`, `experiments/outputs/exp302_calibration_shortlist_preflight_smoke.json`.
