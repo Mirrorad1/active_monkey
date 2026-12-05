@@ -138,6 +138,12 @@ The direct singleton increases correct coverage from 29196 to 35660 on the fresh
 
 The XOR construction is the standard case where two observations together contain information absent from each alone. This experiment traces its consequence for exact decision coverage under matched sensor and diagnostic marginals. [Williams and Beer](https://arxiv.org/abs/1004.2515).
 
-## Next block
+## Safe early stopping when the law is unknown
 
-Compile a single safe policy on the union of the two polarity laws and measure the coverage cost of withholding the law identity. Check whether observations that make the two laws agree yield useful conditional certificates, then identify what separate legal calibration could resolve the remaining ambiguity.
+[Exp 306](../../experiments/exp306_calibration_unknown_polarity.py) compiles a single safe controller over the union of the direct and parity laws. Site 11 tells the controller whether these laws agree about the relationship between site 7 and polarity. If site 11 reads zero, both laws agree and site 7 can help. If it reads one, the two polarities remain possible even given every legal calibration reading. An explicit collision gives the same full calibration transcript and reserve input for an interval task with opposite correct answers.
+
+The adaptive controller reads site 11 first and skips site 7 on the ambiguous branch. It matches the fixed pair's answer masks at zero observed errors across both full supports. On each 811-pair confirmation side it gives 33383 correct answers, versus 29196 for the best singleton and 35660 for the known-law oracle. It uses 16128 extra diagnostic reads versus 19464 for the fixed pair, a saving of 3336 extra reads or 17.1%. The larger complete population gives 25% fewer extra reads under its balanced first-bit distribution. Basis and reserve costs are separate. The retained run took about 0.74 seconds on local CPU. [Raw outcomes and witness](../../experiments/outputs/exp306.txt).
+
+## Research cycle ended
+
+The user asked to end after Exp 306. The final paired results, exact guard implementation, and bounded CPU replays are archived on this research branch.

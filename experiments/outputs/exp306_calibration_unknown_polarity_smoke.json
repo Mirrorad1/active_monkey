@@ -1,0 +1,15 @@
+{
+  "audit_pairs": 32,
+  "cpu_seconds": 0.246304,
+  "full_pair_count": 1536,
+  "full_receipt_sha256": "9734c571b466e30c0d8bdfb7b25feba312d2783e4a25eeedcb6063f2db687f2a",
+  "projection_seconds": 12.28939001262188,
+  "scope": "timing sample",
+  "source_sha256": {
+    "compiler": "184819724d84eba200a5393d9bec7cd70dd6aeb08b414b1a8889ff683f0480c3",
+    "exp305": "074688be88bdbaa1c18987437854ddcf0a3baeb2482df8536b2e666c7d67b32b",
+    "runner": "3d20376aea68065676e018457a8ccc82d86be5534edb8c272693ca5dcc85fffc"
+  },
+  "wall_budget_seconds": 1800,
+  "wall_seconds": 0.25602895859628916
+}

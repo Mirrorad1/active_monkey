@@ -18,7 +18,7 @@ window.AM_CHAPTERS = [
   { id:"growth",     act:"VI",  label:"Growth",     question:"Can it notice its worldview is too small?", color:"wall" }
 ];
 
-window.AM_TALLY = { total:294, breakthrough:9, positive:130, wall:72, partial:83, from:4.81, to:4.00 };
+window.AM_TALLY = { total:295, breakthrough:9, positive:131, wall:72, partial:83, from:4.81, to:4.00 };
 
 /* Hero surprise series — logged readings from EXPERIMENTS.md only.
    Exp 1 (held-out English corpus): uniform 4.81 → learned 4.00 bits/char.
@@ -3127,7 +3127,16 @@ window.AM_EXPERIMENTS = [
     result:"POSITIVE-SINGLE. One read raises correct coverage from 29196 to 35660 in the direct family. The parity family requires the pair to match that gain.",
     implication:"Matched marginal statistics leave different decision support after a diagnostic reading.",
     caveat:"The polarity laws, tasks, and anchors are supplied in a finite synthetic fixture.",
-    trace:{ script:"experiments/exp305_calibration_polarity_support.py", output:"experiments/outputs/exp305.txt" } }
+    trace:{ script:"experiments/exp305_calibration_polarity_support.py", output:"experiments/outputs/exp305.txt" } },
+  { n:306, kind:"positive", chapter:"frontier",
+    title:"Early stopping preserves safe coverage when the sensor law is unknown",
+    one:"The controller skips an unhelpful second measurement and keeps every answer from the fixed pair.",
+    plain:"When the sensor law was unknown, the controller read one diagnostic site first. It asked for the second reading only when that reading could help and matched the always-read policy.",
+    setup:"Two matched polarity laws with hidden law identity. Exact union decoder compared with anchor-only, an optimal singleton, and a fixed pair.",
+    result:"POSITIVE-SINGLE. Adaptive matches the fixed-pair masks, gives 33383 correct answers and saves 3336 diagnostic reads per confirmation side.",
+    implication:"The first read can show when a second diagnostic will leave both polarities possible.",
+    caveat:"The two possible sensor laws, tasks, and anchors are supplied in a finite synthetic fixture.",
+    trace:{ script:"experiments/exp306_calibration_unknown_polarity.py", output:"experiments/outputs/exp306.txt" } }
 ];
 
 /* Narrative beats that sit BETWEEN experiments on the timeline. */
