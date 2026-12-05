@@ -10823,3 +10823,39 @@ coalescence synthesis over Exp 275–277.
 - Verifier: agree. The detached reconstruction checked the union, compiled arms, full and confirmation masks and counts, read gate, and full-transcript collision. The lead confirmed the frozen archive identities and the early-exit read trace.
 - Next: The autonomous research cycle ends here at the user's request.
 - trace: `experiments/exp306_calibration_unknown_polarity.py`, `experiments/outputs/exp306.txt`, `experiments/outputs/exp306_calibration_unknown_polarity_smoke.json`.
+
+## Motor-anchor provenance addendum
+
+The original motor-anchor series was cherry-picked onto the branch based on
+`main` for PR #86. The commit trailers preserve the original identities.
+Use the corresponding published commit to inspect a frozen design from a
+checkout of the merged history. This addendum records the mapping and leaves
+the historical entries and archived receipts intact.
+
+| Record | Original commit | Published commit |
+| --- | --- | --- |
+| Exp 290 freeze | `bb1dfd4f3c03` | `7a5ff50f4737` |
+| Exp 291 freeze | `d891623b722e` | `70ffcaa02e45` |
+| Exp 292 freeze | `0d5492273a7d` | `d4b69829f2d6` |
+| Exp 293 freeze | `f2aeb09a5961` | `ae081a22dd0f` |
+| Exp 294 freeze | `e3813453738e` | `d4518571d4fe` |
+| Exp 295 freeze | `56375af0d67f` | `6e8bccb4b7a2` |
+| Exp 296 freeze | `f6cf3ddc6272` | `d6cdb332bda5` |
+| Exp 297 freeze | `4ab9b1023e11` | `9e105cf41273` |
+| Exp 298 freeze | `52c4f03f8e47` | `16b32bc808c0` |
+| Exp 299 freeze | `91ef0821f3d1` | `46898b21e3a5` |
+| Exp 300 freeze | `59ece85e6975` | `96ef3ea4d934` |
+| Exp 301 freeze | `9a902a0b4a28` | `ab13758eb6f4` |
+| Exp 302 freeze | `44ce8799d96d` | `c8515d5ac54d` |
+| Exp 303 freeze | `90f857abc90a` | `b5e4e3069a4c` |
+| Exp 304 freeze | `172d17bebe85` | `ba07d8636c7c` |
+| Exp 305 freeze | `d8ad5ed4ae82` | `d4cbb821015c` |
+| Exp 306 freeze | `aee47203f2fc` | `b97cdb006859` |
+| Build exact motor-anchor feasibility fixture | `2da1f8bbb619` | `2b91953bb13f` |
+| Add reusable finite decision calibration command | `3461636b59a2` | `a69116dbac2b` |
+
+Replay the historical Exp 296 receipt from published result commit
+`2b4363c983d0` to reproduce its raw read traces and source hashes. At the PR
+tip, the targeted planner stops before spending reads that cannot yield a
+certificate. This changes 72 targeted traces in a replay of Exp 296. The
+reported summary and verdict match the archived receipt.

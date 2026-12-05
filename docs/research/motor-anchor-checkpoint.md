@@ -1,6 +1,6 @@
 # Motor anchor research checkpoint
 
-**Phase:** Exp 302 complete. A feasible shortlist deploys reliably in-family and fails the comparative gain gate.
+[Final research status](#research-cycle-ended) · [Commit provenance](../../EXPERIMENTS.md#motor-anchor-provenance-addendum)
 
 **Question:** At a fixed information budget, which motor facts should an agent receive before it interacts with a partially observable world?
 
