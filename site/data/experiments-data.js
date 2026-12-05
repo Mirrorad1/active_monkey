@@ -18,7 +18,7 @@ window.AM_CHAPTERS = [
   { id:"growth",     act:"VI",  label:"Growth",     question:"Can it notice its worldview is too small?", color:"wall" }
 ];
 
-window.AM_TALLY = { total:281, breakthrough:9, positive:124, wall:66, partial:82, from:4.81, to:4.00 };
+window.AM_TALLY = { total:282, breakthrough:9, positive:124, wall:66, partial:83, from:4.81, to:4.00 };
 
 /* Hero surprise series — logged readings from EXPERIMENTS.md only.
    Exp 1 (held-out English corpus): uniform 4.81 → learned 4.00 bits/char.
@@ -3010,7 +3010,16 @@ window.AM_EXPERIMENTS = [
     result:"POSITIVE-SINGLE. Flexible coverage 1664/3456 with no in-class false claims. The descriptive scan shift invalidates 336 claims.",
     implication:"Report how many tasks a policy certifies and how often those guarantees fail outside the supplied sensor class.",
     caveat:"The learner receives the parity model class and labelled calibration states.",
-    trace:{ script:"experiments/exp292_motor_anchor_calibration.py", output:"experiments/outputs/exp292.txt" } }
+    trace:{ script:"experiments/exp292_motor_anchor_calibration.py", output:"experiments/outputs/exp292.txt" } },
+  { n:293, kind:"partial", chapter:"frontier",
+    title:"Concentration improves calibration coverage before cross-talk",
+    one:"Equal-cost panels match labelled calibration worlds while changing how the observations are distributed.",
+    plain:"Spending the same four observations on one probe improved the number of tasks the agent could guarantee in the simple sensor model. Accounting for cross-talk kept the guarantees valid and removed the extra coverage.",
+    setup:"1536 matched cells with four labelled observations per arm and six single-channel cross-talk shifts.",
+    result:"MIXED. Nominal concentration adds 3072 certificates over split, then loses 4032 across the shifts. Both guards tie the no-data coverage of 4608.",
+    implication:"Basis-only calibration leaves a coverage ceiling when sensor interactions can mimic both probe signals.",
+    caveat:"Constructed deterministic binary worlds with provided model classes.",
+    trace:{ script:"experiments/exp293_motor_anchor_allocation.py", output:"experiments/outputs/exp293.txt" } }
 ];
 
 /* Narrative beats that sit BETWEEN experiments on the timeline. */

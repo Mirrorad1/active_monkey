@@ -1,6 +1,6 @@
 # Motor anchor research checkpoint
 
-**Phase:** Exp 292 complete. Partial calibration improves conditional coverage and exposes a model-class boundary.
+**Phase:** Exp 293 complete. Equal-budget concentration improves nominal coverage, and the cross-talk guard removes the gain.
 
 **Question:** At a fixed information budget, which motor facts should an agent receive before it interacts with a partially observable world?
 
@@ -48,8 +48,12 @@ Each version space retained two or four sensor models. Panels that completely id
 
 The [raw receipt](../../experiments/outputs/exp292.txt) carries each model's calibration panel, inferred version space, and reserve failure masks. Two independent runs of the same code reproduced all recorded fields apart from timing. The retained run took about 0.17 seconds and made zero model calls.
 
+## Equal-budget allocation
+
+[Exp 293](../../experiments/exp293_motor_anchor_allocation.py) matches four calibration observations, the labelled-state multiset, and channel roles in 1536 paired cells. Concentrating coverage on one probe certifies 7680 of 13824 task-cells under parity, versus 4608 for splitting. Both are correct in-class on the reserve bank. Under the six single-channel cross-talk shifts, 4032 concentration claims fail one or more times, leaving 3648 usable claims. Split retains all 4608. The guard certifies 4608 under either allocation and survives all six shifts. Its retained-coverage gate fails, so the result is MIXED. See the [raw receipt](../../experiments/outputs/exp293.txt) and [coverage ceiling proof](motor-anchor-cross-talk.md).
+
+The same-config rerun reproduced all recorded fields apart from timing. The retained run took about 0.29 seconds locally and made zero model calls. Reproduce with `uv run --python .venv python -m experiments.exp293_motor_anchor_allocation`.
+
 ## Next block
 
-The panel comparison leaves allocation confounded with number of observations. Use an equal observation budget to test whether completing calibration of one probe gives more certified tasks than spreading the same observations across both probes. Add physically plausible sensor classes and a separately scored model-shift challenge. Keep explicit model-class assumptions and require a comparator with the same per-probe labels and task information. The primary result must weigh additional certified decisions against false claims. Full-support certificates and Exp 292 stay pinned.
-
-Use one bounded lead session and a detached grade for the new scientific cycle. A recurring scheduler has yet to be installed.
+Change the calibration surface. Determine which joint-input observations rule out the indistinguishable sensor models in the coverage ceiling proof. Compare equal-cost query schedules on a larger Boolean body so that observations of joint states can stay disjoint from the deployment bank. Use a fixed basis-only baseline, an interaction-detection baseline, and an exact finite reference. Freeze both coverage and false-claim gates before the next confirmation. Use one bounded lead session and a detached grade. Recurring scheduling is pending.
