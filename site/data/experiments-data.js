@@ -18,7 +18,7 @@ window.AM_CHAPTERS = [
   { id:"growth",     act:"VI",  label:"Growth",     question:"Can it notice its worldview is too small?", color:"wall" }
 ];
 
-window.AM_TALLY = { total:279, breakthrough:9, positive:122, wall:66, partial:82, from:4.81, to:4.00 };
+window.AM_TALLY = { total:280, breakthrough:9, positive:123, wall:66, partial:82, from:4.81, to:4.00 };
 
 /* Hero surprise series — logged readings from EXPERIMENTS.md only.
    Exp 1 (held-out English corpus): uniform 4.81 → learned 4.00 bits/char.
@@ -2992,7 +2992,16 @@ window.AM_EXPERIMENTS = [
     result:"NEGATIVE. The candidate beats predictive by 133/2304, but misses four of six required margins. Fixed wait and residual-only reach oracle success throughout.",
     implication:"A strong simple anchor can erase the advantage over predictive selection in these finite worlds.",
     caveat:"Constructed deterministic worlds, exact planning, and no lived creature.",
-    trace:{ script:"experiments/exp290_motor_anchor_transfer.py", output:"experiments/outputs/exp290.txt" } }
+    trace:{ script:"experiments/exp290_motor_anchor_transfer.py", output:"experiments/outputs/exp290.txt" } },
+  { n:291, kind:"positive", chapter:"frontier",
+    title:"Probe constraints determine how many motor facts cover a task family",
+    one:"An exact decision-tree certificate identifies sets of tasks that share a sufficient motor anchor.",
+    plain:"We checked when one fact about an agent's actions is enough for several tasks. In many worlds each task was solvable with a single fact, but different tasks needed different facts.",
+    setup:"Thirty-six parity-probe pairs, eight worlds, nine tasks, two budgets, and two rules for which observations are available together.",
+    result:"POSITIVE-SINGLE. All 5184 certificates agree with exact planning. Under the two-probe lock, 9 families have a one-fact coordinate menu, 24 require two, and 3 require three.",
+    implication:"Pooling separately available signals yields 165 false sufficiency predictions under the lock. Open access eliminates those false positives in this suite.",
+    caveat:"Known finite deterministic models and supplied motor facts.",
+    trace:{ script:"experiments/exp291_motor_anchor_coverage.py", output:"experiments/outputs/exp291.txt" } }
 ];
 
 /* Narrative beats that sit BETWEEN experiments on the timeline. */

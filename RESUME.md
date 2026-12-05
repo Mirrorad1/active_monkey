@@ -565,11 +565,13 @@ step 0.
   over no-signal + nonzero token↔private-state MI + collapse under receiver-side token relabeling. Card:
   `loop/directions/emergent-communication.md`.
 
-### 3i. Codex-led motor-anchor track (Exp 290)
+### 3i. Codex-led motor-anchor track (Exp 290–291)
 
 The isolated research track tested one-bit motor anchors in exact finite worlds.
 Exp 290 is NEGATIVE: the decision-weighted rule beat predictive selection and
-lost to fixed wait and residual-only. See `docs/research/motor-anchor-checkpoint.md`.
+lost to fixed wait and residual-only. Exp 291 is POSITIVE-SINGLE: legal probe
+policies distinguish universal anchors from task-dependent menus.
+See `docs/research/motor-anchor-checkpoint.md`.
 
 ## 4. The two loops (IMPORTANT — don't confuse them)
 

@@ -10631,3 +10631,15 @@ coalescence synthesis over Exp 275–277.
 - Verifier: agree. Detached raw-only recomputation checked all 72 cells, instrument gates, six exact margins, and the structure gate.
 - Next: Retire this product rule. Study when a fixed anchor is sufficient for an entire family, using families with opposing motor roles and a probe limit that preserves decision-relevant uncertainty.
 - trace: `experiments/exp290_motor_anchor_transfer.py`, `experiments/outputs/exp290.txt`, `experiments/outputs/exp290_motor_anchor_smoke.json`.
+
+## Exp 291 — legal probe policies certify when one motor anchor covers multiple tasks (POSITIVE-SINGLE / NEW INSIGHT)
+
+- Plain: We checked when one fact about an agent's actions is enough for several tasks. In many worlds each task was solvable with a single fact, but different tasks needed different facts.
+- Setup: `experiments/exp291_motor_anchor_coverage.py` enumerates 144 cells from 36 parity-probe pairs, two budgets, and two probe-availability rules. Eight equally likely worlds have three binary motor facts. Compare zero anchor and the three one-bit anchors across nine tasks. Compare reachable policy certificates with the existing exact planner and parity spans. A locked first probe blocks the other signal. Models, facts, transitions, and tasks are provided. Frozen at d891623. A timed preflight projected under one second for enumeration. Local execution had a 30-minute hard ceiling and used zero model calls.
+- Result: Instrument valid. Exact planning and certificates agree on 5184 task-arm cases. Parity spans agree on 4032 cases. At locked budget two the minimum coordinate menu has one, two, or three facts in 9, 24, and 3 families respectively. When both probes remain available those counts are 21, 12, and 3. Jointly pooling both signals yields 165 false claims of sufficiency under the lock and zero with both probes legally available. Rerun matches apart from timings.
+- Implication: Finite-suite evidence plus a constructive certificate for deterministic binary tasks with known world support. A fact can cover all decisions without identifying every state. Several task-specific one-fact proofs can require distinct facts.
+- Honest caveat: Known finite deterministic models and supplied motor facts. This tests coverage rather than discovery of latent structure. The probe locks and task suite are constructed, and the certificate uses standard decision-tree and linear-algebra reasoning.
+- Verdict: POSITIVE-SINGLE / NEW INSIGHT for the benchmark and the separation of jointly available versus separately available observations.
+- Verifier: agree. Detached recomputation checked all cells, planner/certificate and parity agreement, menu sizes, and pooled false positives from the raw results.
+- Next: Test coverage certificates built from incomplete world support, with a predeclared penalty for false claims of sufficiency on withheld worlds.
+- trace: `experiments/exp291_motor_anchor_coverage.py`, `experiments/outputs/exp291.txt`, `experiments/outputs/exp291_motor_anchor_coverage_smoke.json`.

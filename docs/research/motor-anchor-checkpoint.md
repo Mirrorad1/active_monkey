@@ -1,6 +1,6 @@
 # Motor anchor research checkpoint
 
-**Phase:** Exp 290 complete. The product rule failed its transfer gate.
+**Phase:** Exp 291 complete. Exact coverage separates universal anchors from task-dependent menus.
 
 **Question:** At a fixed information budget, which motor facts should an agent receive before it interacts with a partially observable world?
 
@@ -34,8 +34,12 @@ Two local receipts matched apart from timing. The retained run measured about 2.
 
 All arms reached 1 at two probes, so the comparative signal comes from the one-probe budget. The full retained run took about 44 ms and the second run matched apart from timing. The lead and detached verifier used separate model contexts. The simulations made zero model calls. Reproduce with `uv run --python .venv python -m experiments.exp290_motor_anchor_transfer`.
 
+## Coverage certificates
+
+[Exp 291](../../experiments/exp291_motor_anchor_coverage.py) audits all 36 pairs of three-bit parity probes with two budgets and two availability rules. Read the [raw enumeration](../../experiments/outputs/exp291.txt) and the [worked certificate](motor-anchor-coverage.md). All 5,184 exact planning values agree with the constructive certificates, and all 4,032 parity checks agree with the mask-span calculation. At two probes, lock leaves 9/36 families with a one-fact menu for all three coordinate tasks, 24/36 with a minimum of two facts, and 3/36 with a minimum of three. Open access shifts the counts to 21/36, 12/36 and 3/36. Pooling observations from mutually exclusive probes gives 165 false sufficiency claims under the two-probe lock and zero under open access.
+
+Run `uv run --python .venv python -m experiments.exp291_motor_anchor_coverage`. The suite took about 0.31 seconds on one CPU process and made zero model calls. The replay matches apart from timing. The independent raw-only review is recorded in the experiment log.
+
 ## Next block
 
-Retire the tested product selector. Investigate the benchmark boundary as a separate question. An anchor is sufficient for a finite family if the agent can select an oracle-optimal terminal action on every remaining belief branch. The follow-up will test when one fixed motor fact suffices across all tasks and when different tasks need incompatible facts. Require families that exchange the roles of the actions and a probe constraint that leaves some ambiguity even at the longer budget. Include both fixed-action baselines and a simple coverage-based reference. Keep Exp 290 outcomes and post-hoc diagnostics separate from fresh evaluation.
-
-Resume here with one lead block and reserve detached review for a new scientific result. Successive sessions have reproduced results, receipts, and checkpoints. Recurring scheduling is pending.
+Uncertainty about the available world models is the next research question. Exact menus assume the model support is supplied. Test whether a certificate built from incomplete experience can recommend an anchor without silently dropping worlds that require a different answer. Use a reserve family withheld from model construction, compare to a fixed anchor and a conservative all-compatible-world certificate, and score false claims of sufficiency and coverage jointly. Keep unseen-world audits separate from the exact full-support result. Retain one bounded lead block and a detached grade per scientific run. Recurring scheduling is pending.
